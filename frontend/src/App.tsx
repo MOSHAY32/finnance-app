@@ -6,6 +6,7 @@ import HistoryPage from './pages/HistoryPage'
 import CreateMonthlyBudget from './pages/CreateMonthlyBudget'
 import TransactionsPage from './pages/TransactionsPage'
 import LandingPage from './pages/LandingPage'
+import Stocks from './pages/Stocks'
 
 
 
@@ -40,6 +41,9 @@ function App() {
             <NavLink to="/landing-page" className="nav-link">
               Landing Page
             </NavLink>
+            <NavLink to="/stocks-page" className="nav-link">
+              My Stocks
+            </NavLink>
           </nav>
         </aside>
         <main className="main">
@@ -59,6 +63,8 @@ function App() {
               <Route path="/my properties" element={<MyPropertiesPage />} />
               <Route path="/settings" element={<SettingsPage />} />
               <Route path="/History" element={<HistoryPage />} />
+              <Route path="/stocks-page" element={<Stocks />} />
+            
             </Routes>
           </section>
         </main>

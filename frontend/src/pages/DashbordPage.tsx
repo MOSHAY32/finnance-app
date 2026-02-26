@@ -85,6 +85,13 @@ function DashboardPage() {
           <p className="muted small">Visual chart of spending by category</p>
           <DonutChart segments={donutSegments} />
         </div>
+        <div className="card">
+          <h2>Income by category</h2>
+          <p className="muted small">Visual chart of Income by category</p>
+          <DonutChart segments={donutSegments} />
+        </div>
+        
+        
       </div>
     </>
   )

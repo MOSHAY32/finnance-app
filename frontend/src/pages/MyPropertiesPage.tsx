@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import {DonutChart} from '../components/charts/DonutChart'
+import { useState, useEffect } from 'react'
+import { DonutChart } from '../components/charts/DonutChart'
 
 type Asset = {
   id: number
@@ -9,7 +9,11 @@ type Asset = {
 }
 
 function MyPropertiesPage() {
-  const [assets, setAssets] = useState<Asset[]>([])
+  // טען את הנתונים מ-localStorage כבר בהתחלה
+  const [assets, setAssets] = useState<Asset[]>(() => {
+    const saved = localStorage.getItem('myAssets')
+    return saved ? JSON.parse(saved) : []
+  })
 
   const assetCategories = [
     'Gold',
@@ -52,16 +56,11 @@ function MyPropertiesPage() {
     setAssets((prev) =>
       prev.map((asset) =>
         asset.id === id
-          ? {
-              ...asset,
-              [field]: field === 'value' ? Number(value) || 0 : value,
-            }
+          ? { ...asset, [field]: field === 'value' ? Number(value) || 0 : value }
           : asset,
       ),
     )
   }
-
-  
 
   const handleAddAsset = () => {
     setAssets((prev) => {
@@ -82,9 +81,12 @@ function MyPropertiesPage() {
     setAssets((prev) => prev.filter((a) => a.id !== id))
   }
 
+  // שמירה אוטומטית בכל שינוי של assets
+  useEffect(() => {
+    localStorage.setItem('myAssets', JSON.stringify(assets))
+  }, [assets])
 
-  
-    return (
+  return (
     <div className="assets-layout">
       <div className="assets-card-wrapper">
         <div className="asset-card">
@@ -168,4 +170,3 @@ function MyPropertiesPage() {
 }
 
 export default MyPropertiesPage
-

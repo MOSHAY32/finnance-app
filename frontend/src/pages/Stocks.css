@@ -1,0 +1,52 @@
+.stocks-portfolio-layout {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+  }
+  
+  .stocks-portfolio-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    width: 100%;
+    max-width: 900px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  }
+  
+  .stocks-portfolio-card h2 {
+    margin-bottom: 10px;
+  }
+  
+  .stocks-portfolio-chart {
+    margin: 20px 0;
+  }
+  
+  .stocks-portfolio-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+  }
+  
+  .stocks-portfolio-table th,
+  .stocks-portfolio-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: center;
+  }
+  
+  .stocks-portfolio-table input {
+    width: 80px;
+    padding: 4px;
+  }
+  
+  .add-stock-btn {
+    padding: 10px 15px;
+    background: #6366f1;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .add-stock-btn:hover {
+    background: #4f46e5;
+  }
