@@ -1,0 +1,316 @@
+/* ==========================
+   Root & Typography
+========================== */
+:root {
+  --color-bg: #121212;
+  --color-bg-card: #1e1e2f;
+  --color-text: #ffffff;
+  --color-text-muted: #a0a0b0;
+  --color-primary: #6366f1; /* סגול כחול */
+  --color-secondary: #38bdf8; /* תכלת */
+  --color-positive: #34d399;
+  --color-negative: #f87171;
+
+  --font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --border-radius: 12px;
+  --card-padding: 20px;
+  --sidebar-width: 240px;
+  --header-height: 60px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  min-height: 100vh;
+  display: flex;
+}
+
+/* ==========================
+   Sidebar
+========================== */
+.sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  background-color: #1a1a2e;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+}
+
+.sidebar .logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--color-primary);
+  margin-bottom: 200px;
+}
+
+.sidebar nav a {
+  display: block;
+  color: var(--color-text);
+  text-decoration: none;
+  padding: 12px 0;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.sidebar nav a:hover {
+  color: var(--color-primary);
+}
+
+/* ==========================
+   Main Layout
+========================== */
+.main {
+  margin-left: var(--sidebar-width);
+  flex: 1;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* ==========================
+   Header
+========================== */
+.header {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header h1 {
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+/* ==========================
+   Cards
+========================== */
+.card {
+  background-color: var(--color-bg-card);
+  border-radius: var(--border-radius);
+  padding: var(--card-padding);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.card h2 {
+  margin:0px;
+  font-size: 1.3rem;
+}
+
+.card p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+/* ==========================
+   Card Grids
+========================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+/* ==========================
+   Values
+========================== */
+.value {
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.value.positive {
+  color: var(--color-positive);
+}
+
+.value.negative {
+  color: var(--color-negative);
+}
+
+/* ==========================
+   Forms
+========================== */
+.form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.field-label {
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+
+.field-input,
+.field-textarea,
+.row-input,
+.row-amount,
+.assets-input,
+.assets-select {
+  background-color: #2a2a3c;
+  color: var(--color-text);
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 0.95rem;
+}
+
+.field-input:focus,
+.field-textarea:focus,
+.row-input:focus,
+.row-amount:focus,
+.assets-input:focus,
+.assets-select:focus {
+  outline: 2px solid var(--color-primary);
+}
+
+/* Rows */
+.rows .row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+/* כפתורים מינימליים עם פינות עגולות קלות */
+button,
+.add-row-btn,
+.assets-delete-btn {
+  border-radius: 8px;               /* פינות מעוגלות קלות */
+  border: none;                      /* בלי גבול */
+  background-color: rgba(255, 255, 255, 0.1); /* רקע שקוף קל */
+  color: #fff;                       /* צבע טקסט / סמל */
+  font-size: 1rem;
+  padding: 0.5em 1em;               /* קצת פדינג פנימי */
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;             /* כדי להיות בשורה */
+  align-items:end;
+  justify-content: center;
+  margin-right: 0.5rem;             /* רווח בין הכפתורים בשורה */
+}
+
+/* אפקט hover עדין */
+button:hover,
+.add-row-btn:hover,
+.assets-delete-btn:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px); /* הרמה קטנה על hover */
+}
+
+/* אם רוצים שהשורה תישמר ולא תעבור שורה אחרת */
+button + button,
+.add-row-btn + .add-row-btn,
+.assets-delete-btn + .assets-delete-btn {
+  margin-left: 0.5rem;
+}
+
+/* ==========================
+   Charts
+========================== */
+.chart {
+  width: 100%;
+  height: 200px;
+  display: block;
+  margin-top: 10px;
+}
+
+
+.bar-chart,
+.candle-chart,
+.chart-sparkline,
+.chart-donut {
+  width: 100%;
+  height: 180px;
+  min-height: 180px;
+
+}
+
+/* ==========================
+   Donut legend
+========================== */
+.donut-legend {
+  margin-top: 12px;
+}
+
+.legend-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+/* ==========================
+   Progress bars
+========================== */
+.progress-bar {
+  background-color: #2a2a3c;
+  border-radius: 8px;
+  height: 12px;
+  width: 100%;
+  margin-top: 15px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 8px;
+  background-color: var(--color-primary);
+}
+
+/* ==========================
+   Assets table
+========================== */
+.assets-table {
+  margin-top: 15px;
+}
+
+.assets-header-row,
+.assets-row,
+.asset-category-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 10px;
+  padding: 6px 0;
+}
+
+.assets-row input,
+.assets-row select {
+  width: 100%;
+}
+
+/* ==========================
+   Responsive tweaks
+========================== */
+@media (max-width: 1024px) {
+  .sidebar {
+    display: none;
+  }
+
+  .main {
+    margin-left: 0;
+  }
+}

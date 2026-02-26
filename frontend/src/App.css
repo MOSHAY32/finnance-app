@@ -1,0 +1,151 @@
+/* Global Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  
+  body {
+    background-color: #0f111a;
+    color: #f0f0f5;
+  }
+  
+  /* App Container */
+  .app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  
+  /* Navbar */
+  .top-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1a1c2c;
+    padding: 1rem 2rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    border-bottom: 2px solid #2c2e42;
+  }
+  
+  .top-navbar .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #4f8ef7;
+  }
+  
+  .top-navbar nav ul {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  
+  .top-navbar nav ul li {
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  
+  .top-navbar nav ul li:hover {
+    color: #4f8ef7;
+  }
+  
+  /* Main Content */
+  .main-content {
+    flex: 1;
+    padding: 2rem;
+  }
+  
+  .main-content h1 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+  
+  /* Grid Layout */
+  .grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+  
+  .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  /* Card Component */
+  .card {
+    background-color: #1a1c2c;
+    padding: 1.8rem;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+  }
+  
+  .card.highlight {
+    border: 2px solid #4f8ef7;
+  }
+  
+  .card h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+  }
+  
+  .card .value {
+    font-size: 1.8rem;
+    font-weight: bold;
+  }
+  
+  .card .value.positive {
+    color: #34d399;
+  }
+  
+  .card .value.negative {
+    color: #f87171;
+  }
+  
+  .card ul.muted {
+    color: #a0a0b0;
+  }
+  
+  .card ul.small {
+    font-size: 0.85rem;
+  }
+  
+  .card ul li {
+    margin-bottom: 0.5rem;
+  }
+  
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .grid-3 {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .top-navbar {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  
+    .top-navbar nav ul {
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+  
+    .grid-3 {
+      grid-template-columns: 1fr;
+    }
+  }
