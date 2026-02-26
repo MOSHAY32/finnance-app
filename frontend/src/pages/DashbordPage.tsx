@@ -1,8 +1,7 @@
 import React from 'react'
+
 import { Sparkline } from '../components/charts/Sparkline'
 import { DonutChart } from '../components/charts/DonutChart'
-import { BarChart } from '../components/charts/BarChart'
-
 function DashboardPage() {
   const totalBalance = 12450
   const monthIncome = 9300
@@ -26,8 +25,6 @@ function DashboardPage() {
   ]
 
   const trend = [7200, 8600, 7900, 9100, 8700, 9400, 9050, 9800, 9300]
-  const monthlyBars = [3850, 4020, 3950, 4180, 4320, 4600, 4410, 4275, 4530]
-  const monthlyLabels = ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb']
 
   return (
     <>
@@ -87,11 +84,6 @@ function DashboardPage() {
           <h2>Expenses by category</h2>
           <p className="muted small">Visual chart of spending by category</p>
           <DonutChart segments={donutSegments} />
-        </div>
-        <div className="card">
-          <h2>Last 9 months</h2>
-          <p className="muted small">Expenses history for the last months</p>
-          <BarChart values={monthlyBars} labels={monthlyLabels} />
         </div>
       </div>
     </>

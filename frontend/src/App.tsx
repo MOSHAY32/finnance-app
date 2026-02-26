@@ -4,6 +4,9 @@ import MyPropertiesPage from './pages/MyPropertiesPage'
 import DashboardPage from './pages/DashbordPage'
 import HistoryPage from './pages/HistoryPage'
 import CreateMonthlyBudget from './pages/CreateMonthlyBudget'
+import TransactionsPage from './pages/TransactionsPage'
+import LandingPage from './pages/LandingPage'
+
 
 
 function App() {
@@ -31,6 +34,12 @@ function App() {
             <NavLink to="/settings" className="nav-link">
               Settings
             </NavLink>
+            <NavLink to="/History" className="nav-link">
+              History
+            </NavLink>
+            <NavLink to="/landing-page" className="nav-link">
+              Landing Page
+            </NavLink>
           </nav>
         </aside>
         <main className="main">
@@ -43,6 +52,7 @@ function App() {
           <section className="content">
             <Routes>
               <Route path="/" element={<DashboardPage />} />
+              <Route path="/landing-page" element={<LandingPage />} />
               <Route path="/monthly-form" element={<CreateMonthlyBudget />} />
               <Route path="/transactions" element={<TransactionsPage />} />
               <Route path="/budgets" element={<BudgetsPage />} />
@@ -59,7 +69,7 @@ function App() {
 
 
 // Placeholder empty pages
-const TransactionsPage = () => <div>Transactions page</div>
+//const TransactionsPage = () => <div>Transactions page</div>
 const BudgetsPage = () => <div>Budgets page</div>
 const SettingsPage = () => <div>Settings page</div>
 

@@ -190,39 +190,29 @@ body {
   gap: 10px;
   margin-bottom: 10px;
 }
-/* כפתורים מינימליים עם פינות עגולות קלות */
+
 button,
 .add-row-btn,
 .assets-delete-btn {
-  border-radius: 8px;               /* פינות מעוגלות קלות */
-  border: none;                      /* בלי גבול */
-  background-color: rgba(255, 255, 255, 0.1); /* רקע שקוף קל */
-  color: #fff;                       /* צבע טקסט / סמל */
-  font-size: 1rem;
-  padding: 0.5em 1em;               /* קצת פדינג פנימי */
+  width: auto;               /* רוחב מותאם לפי תוכן */
+  min-width: 100px;          /* רוחב מינימום אחיד */
+  padding: 10px 20px;        /* ריווח פנימי */
+  border-radius: 30px;        /* פינות קטנות */
+  border: 1px solid #fff;    /* קו לבן עדין */
+  background-color: rgba(255, 255, 255, 0.1); /* שקוף קל */
+  color: #fff;               /* טקסט לבן */
+  font-size: 1rem;           /* גודל טקסט נוח */
   cursor: pointer;
   transition: all 0.2s ease;
-  display: inline-flex;             /* כדי להיות בשורה */
-  align-items:end;
-  justify-content: center;
-  margin-right: 0.5rem;             /* רווח בין הכפתורים בשורה */
 }
 
-/* אפקט hover עדין */
+/* אפקט hover */
 button:hover,
 .add-row-btn:hover,
 .assets-delete-btn:hover {
-  background-color: rgba(255, 255, 255, 0.25);
-  transform: translateY(-2px); /* הרמה קטנה על hover */
+  background-color: rgba(255, 255, 255, 0.25); /* שקיפות מוגברת */
+  transform: scale(1.03);                     /* הגדלה קטנה */
 }
-
-/* אם רוצים שהשורה תישמר ולא תעבור שורה אחרת */
-button + button,
-.add-row-btn + .add-row-btn,
-.assets-delete-btn + .assets-delete-btn {
-  margin-left: 0.5rem;
-}
-
 /* ==========================
    Charts
 ========================== */

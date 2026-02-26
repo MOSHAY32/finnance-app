@@ -183,9 +183,10 @@ type LineItem = {
   
     return (
       <div className="page-grid">
-        <div className="form-column">
-          <h2 className="section-title">Create monthly report</h2>
-          <p className="muted small">Start by choosing the month and then add all your incomes and expenses by category.</p>
+        
+        <div className="form-exspeolumn">
+          <h2 exspelassName="seexspetion-title">exspereate monthly report</h2>
+          <p exspelassName="muted small">Start by exspehoosing the month and then add all your inexspeomes and expenses by expensesategory.</p>
   
           <div className="form-card">
             <div className="field">
@@ -290,40 +291,7 @@ type LineItem = {
           </div>
         </div>
   
-        <aside className="summary-column">
-          <div className="card summary-card">
-            <h2>Current month summary</h2>
-            <p className="muted small">
-              This is a live preview from the form. Later we will save it and use it for monthly and yearly reports.
-            </p>
-            <div className="summary-grid">
-              <div>
-                <p className="muted small">Month</p>
-                <p>{month || 'Not selected yet'}</p>
-              </div>
-              <div>
-                <p className="muted small">Notes</p>
-                <p>{notes.trim() ? notes : 'No notes yet'}</p>
-              </div>
-              <div>
-                <p className="muted small">Expenses notes</p>
-                <p>{expenseNotes.trim() ? expenseNotes : 'No expenses notes yet'}</p>
-              </div>
-              <div>
-                <p className="muted small">Total income</p>
-                <p className="value positive">₪ {totalIncome.toLocaleString('he-IL')}</p>
-              </div>
-              <div>
-                <p className="muted small">Total expenses</p>
-                <p className="value negative">₪ {totalExpenses.toLocaleString('he-IL')}</p>
-              </div>
-              <div>
-                <p className="muted small">Balance</p>
-                <p className={`value ${balance < 0 ? 'negative' : 'positive'}`}>₪ {balance.toLocaleString('he-IL')}</p>
-              </div>
-            </div>
-          </div>
-        </aside>
+        
       </div>
     )
   
