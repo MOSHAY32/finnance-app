@@ -15,26 +15,26 @@ function App() {
     <BrowserRouter>
       <div className="app-shell">
         <aside className="sidebar">
-          <div className="brand">My Budget</div>
-          <nav className="nav">
+        <div className="brand">
+        <div className="logo-box">
+          <div className="logo-icon">MM</div>
+          <div className="logo-text">
+            <span className="logo-my">My</span>
+            <span className="logo-money">Money</span>
+          </div>
+        </div>
+      </div>       
+        <nav className="nav">
             <NavLink to="/" end className="nav-link">
               Dashboard
             </NavLink>
             <NavLink to="/monthly-form" className="nav-link">
               Create monthly report
             </NavLink>
-            <NavLink to="/transactions" className="nav-link">
-              Transactions
-            </NavLink>
-            <NavLink to="/budgets" className="nav-link">
-              Budgets
-            </NavLink>
             <NavLink to="/my properties" className="nav-link">
             my properties
             </NavLink>
-            <NavLink to="/settings" className="nav-link">
-              Settings
-            </NavLink>
+            
             <NavLink to="/History" className="nav-link">
               History
             </NavLink>
@@ -53,10 +53,7 @@ function App() {
               <Route path="/" element={<DashboardPage />} />
               <Route path="/landing-page" element={<LandingPage />} />
               <Route path="/monthly-form" element={<CreateMonthlyBudget />} />
-              <Route path="/transactions" element={<TransactionsPage />} />
-              <Route path="/budgets" element={<BudgetsPage />} />
               <Route path="/my properties" element={<MyPropertiesPage />} />
-              <Route path="/settings" element={<SettingsPage />} />
               <Route path="/History" element={<HistoryPage />} />
               <Route path="/stocks-page" element={<Stocks />} />
             
@@ -71,7 +68,7 @@ function App() {
 
 // Placeholder empty pages
 //const TransactionsPage = () => <div>Transactions page</div>
-const BudgetsPage = () => <div>Budgets page</div>
-const SettingsPage = () => <div>Settings page</div>
+//const BudgetsPage = () => <div>Budgets page</div>
+//const SettingsPage = () => <div>Settings page</div>
 
 export default App

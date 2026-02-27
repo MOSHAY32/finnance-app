@@ -18,7 +18,7 @@ async function fetchStockPrice(symbol: string) {
       `https://finnhub.io/api/v1/quote?symbol=${symbol}&token=${API_KEY}`
     )
     const data = await res.json()
-    return data.c || 0 // המחיר הנוכחי
+    return data.c || 0
   } catch (err) {
     console.error('Error fetching price for', symbol, err)
     return 0
@@ -31,7 +31,6 @@ function MyStocksPage() {
     { id: 2, name: 'TSLA', valueUSD: 700, valueILS: 2590, trend: 'down' },
   ])
 
-  // פונקציה לעדכון מחירים
   const updatePrices = async () => {
     const updated = await Promise.all(
       stocks.map(async (s) => {
@@ -53,12 +52,11 @@ function MyStocksPage() {
     setStocks(updated)
   }
 
-  // עדכון מחירים פעם אחת בהתחלה ולולאה כל דקה
   useEffect(() => {
-    updatePrices() // עדכון ראשוני
-    const interval = setInterval(updatePrices, 60 * 1000) // כל דקה
+    updatePrices()
+    const interval = setInterval(updatePrices, 60 * 1000)
     return () => clearInterval(interval)
-  }, []) // תלות ריקה כדי למנוע לולאה אינסופית
+  }, [])
 
   const handleAddStock = () => {
     const nextId = stocks.length ? Math.max(...stocks.map((s) => s.id)) + 1 : 1
@@ -81,11 +79,13 @@ function MyStocksPage() {
   return (
     <div className="stocks-layout">
       <h1>My Stocks</h1>
+
       {stockSegments.length > 0 && (
         <div className="stocks-donut">
           <DonutChart segments={stockSegments} />
         </div>
       )}
+
       <div className="stocks-table-wrapper">
         <div className="stocks-table">
           <div className="stocks-header-row">

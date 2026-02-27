@@ -1,150 +1,127 @@
-/* Reset */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  }
-  
-  /* Landing Page */
-  .landing-page {
-    width: 100%;
-    color: #fff;
-    background-color: #0d0d2b;
-  }
-  
-  /* Hero Section */
-  .hero {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 100px 5%;
-    background: linear-gradient(120deg, #1a1a40, #0d0d2b);
-    min-height: 80vh;
-  }
-  
-  .hero-content {
-    max-width: 45%;
-  }
-  
-  .hero-content h1 {
-    font-size: 3rem;
-    margin-bottom: 20px;
-    color: #38bdf8;
-  }
-  
-  .hero-content p {
-    font-size: 1.2rem;
-    margin-bottom: 30px;
-    line-height: 1.5;
-  }
-  
-  .hero-buttons .btn {
-    margin-right: 15px;
-  }
-  
-  .hero-image img {
-    width: 500px;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-  }
-  
-  /* Buttons */
-  .btn {
-    padding: 12px 25px;
-    border-radius: 8px;
-    font-size: 1rem;
-    cursor: pointer;
-    border: none;
-    transition: all 0.3s ease;
-  }
-  
-  .btn.primary {
-    background-color: #38bdf8;
-    color: #fff;
-  }
-  
-  .btn.primary:hover {
-    background-color: #0ea5e9;
-  }
-  
-  .btn.secondary {
-    background-color: transparent;
-    color: #38bdf8;
-    border: 2px solid #38bdf8;
-  }
-  
-  .btn.secondary:hover {
-    background-color: #38bdf8;
-    color: #fff;
-  }
-  
-  .btn.large {
-    font-size: 1.3rem;
-    padding: 15px 40px;
-  }
-  
-  /* Features Section */
-  .features {
-    padding: 80px 10%;
-    background-color: #0d0d2b;
-    text-align: center;
-  }
-  
-  .features h2 {
-    font-size: 2.5rem;
-    margin-bottom: 50px;
-    color: #38bdf8;
-  }
-  
-  .features-grid {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    flex-wrap: wrap;
-  }
-  
-  .feature-card {
-    background-color: #14153d;
-    padding: 30px;
-    border-radius: 15px;
-    width: 250px;
-    transition: transform 0.3s, box-shadow 0.3s;
-  }
-  
-  .feature-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
-  }
-  
-  .feature-card h3 {
-    font-size: 1.3rem;
-    margin-bottom: 15px;
-    color: #38bdf8;
-  }
-  
-  .feature-card p {
-    font-size: 1rem;
-    line-height: 1.4;
-  }
-  
-  /* Call to Action */
-  .cta {
-    padding: 60px 5%;
-    text-align: center;
-  }
-  
-  .cta h2 {
-    font-size: 2rem;
-    margin-bottom: 30px;
-    color: #38bdf8;
-  }
-  
-  /* Footer */
-  .footer {
-    padding: 30px 5%;
-    background-color: #010318;
-    text-align: center;
-    font-size: 0.9rem;
-    color: #aaa;
-  }
+/* ====== Global Styles ====== */
+.landing-page {
+  font-family: 'Arial', sans-serif;
+  color: #fff;
+  background: linear-gradient(135deg, #1f1c2c, #928dab);
+  overflow-x: hidden;
+}
+
+/* ====== Hero Section ====== */
+.hero-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4rem 2rem;
+  gap: 2rem;
+}
+
+.hero-content {
+  max-width: 600px;
+  animation: slideInLeft 1s ease-out;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  color: rgba(255,255,255,0.8);
+}
+
+.hero-image img {
+  max-width: 500px;
+  border-radius: 20px;
+  transition: transform 0.5s ease;
+}
+
+.hero-image img:hover {
+  transform: scale(1.05) rotate(2deg);
+}
+
+/* ====== Features Section ====== */
+.features-section {
+  padding: 4rem 2rem;
+  text-align: center;
+  background: rgba(0,0,0,0.2);
+}
+
+.features-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+}
+
+.features-grid {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.feature-card {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 2rem;
+  width: 250px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: pointer;
+}
+
+.feature-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.feature-card img {
+  width: 100px;
+  margin-bottom: 1rem;
+}
+
+/* ====== CTA Section ====== */
+.cta-section {
+  padding: 4rem 2rem;
+  background: linear-gradient(135deg, #ff7e5f, #feb47b);
+  text-align: center;
+  animation: fadeIn 1.5s ease;
+}
+
+.cta-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.cta-section p {
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.9);
+}
+
+.cta-btn {
+  padding: 0.75rem 2rem;
+  border: 2px solid rgba(255,255,255,0.8);
+  background: rgba(255,255,255,0.1);
+  border-radius: 50px;
+  font-weight: bold;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.cta-btn:hover {
+  background: rgba(255,255,255,0.3);
+  transform: scale(1.05);
+}
+
+/* ====== Animations ====== */
+@keyframes slideInLeft {
+  0% { opacity: 0; transform: translateX(-50px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}

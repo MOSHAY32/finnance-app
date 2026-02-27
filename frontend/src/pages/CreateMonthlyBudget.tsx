@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Document, Page, Text, View, StyleSheet, pdf } from '@react-pdf/renderer';
+import './CreateMonthlyBudget.css'
 
 type LineItem = {
     id: number
@@ -282,12 +283,14 @@ type LineItem = {
                 rows={3}
               />
             </div>
+            <div className="button-row">
             <button type="button" className="add-row-btn" onClick={() => handleAddRow('expense')}>
               + Add expense
             </button>
             <button type="button" className="add-row-btn" onClick={handleDownloadPDF}>
               Create PDF report
             </button>
+          </div>
           </div>
         </div>
   
