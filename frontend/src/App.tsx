@@ -47,12 +47,7 @@ function App() {
           </nav>
         </aside>
         <main className="main">
-          <header className="topbar">
-            <h1 className="topbar-title">Money overview</h1>
-            <p className="topbar-subtitle">
-              Total balance, this month income & expenses, and your budget plan in one clear view.
-            </p>
-          </header>
+          
           <section className="content">
             <Routes>
               <Route path="/" element={<DashboardPage />} />

@@ -37,17 +37,26 @@ body {
 .sidebar {
   width: var(--sidebar-width);
   min-width: var(--sidebar-width);
-  background-color: #1a1a2e;
+  background: linear-gradient(180deg, #1e1e3f, #14142b);
   display: flex;
   flex-direction: column;
-  padding: 20px;
+  font-size: 18px;
+
+  padding: 50px 25px;
+
   position: fixed;
   top: 0;
   bottom: 0;
+  font-weight: 600;
+
+  justify-content: flex-start;
+  gap: 50px; /* רווח בין האלמנטים */
+
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
 }
 
 .sidebar .logo {
-  font-size: 1.8rem;
+  font-size:20px;
   font-weight: bold;
   color: var(--color-primary);
   margin-bottom: 200px;
