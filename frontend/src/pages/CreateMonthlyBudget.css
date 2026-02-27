@@ -85,12 +85,17 @@
     gap: 0.5rem;
     flex-wrap: wrap; /* אם המסך קטן, השדות ירדו שורה */
   }
-  
   .button-row {
-    display: flex;          /* סדר שורה */
-    gap: 0.5rem;            /* רווח בין הכפתורים */
-    flex-wrap: wrap;        /* אם המסך קטן, הכפתורים ירדו שורה */
-    margin-top: 0.5rem;
+    display: flex;
+    gap: 0.25rem; /* רווח קטן מאוד בין הכפתורים */
+    justify-content: flex-start; /* מתחילים מהצד השמאלי */
+    align-items: center; /* מיושר אנכית */
+  }
+  
+  .button-row .add-row-btn {
+    flex: none; /* לא מתרחב */
+    width: auto; /* רוחב טבעי */
+    margin: 0; /* מבטל כל margin פנימי */
   }
   
   .add-row-btn {
