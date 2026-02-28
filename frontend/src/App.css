@@ -22,6 +22,7 @@
     gap: 14px;
     cursor: pointer;
   }
+
   
   /* האייקון */
   .logo-icon {
@@ -80,6 +81,59 @@
     flex-direction: column;
     min-height: 100vh;
   }
+  /* מרכז את טופס ההתחברות וההרשמה */
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #020617;
+}
+
+/* אפשרות לשנות את הטופס עצמו */
+.auth-root-box {
+  width: 400px !important;
+  max-width: 90%;
+  padding: 2rem !important;
+  border-radius: 1rem;
+  background-color: #121426 !important;
+  color: #ffffff !important; /* טקסט לבן */
+}
+
+/* UserButton / Logout לבן */
+.clerk-user-button {
+  color: #ffffff !important;
+  background-color: #38bdf8 !important; /* כחול */
+  border-radius: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  font-weight: 600;
+}
+
+/* Sidebar */
+.sidebar .nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar .nav .nav-link {
+  margin-bottom: 0.75rem;
+  text-decoration: none;
+  color: #e5e7eb;
+}
+
+.sidebar .brand {
+  margin-bottom: 2rem;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+  padding: 2rem;
+}
   
   /* Navbar */
   .top-navbar {

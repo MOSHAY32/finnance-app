@@ -9,10 +9,10 @@
     "backend:dev": "npm --prefix backend run dev"
   },
   "dependencies": {
+    "@clerk/clerk-react": "^5.61.3",
     "@react-pdf/renderer": "^4.3.2",
     "framer-motion": "^12.34.3",
     "react": "^18.3.1",
-    "react-credit-cards": "^0.8.3",
     "react-dom": "^18.3.1",
     "recharts": "^3.7.0"
   },

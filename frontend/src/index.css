@@ -45,6 +45,24 @@ body.assets-page .main {
   max-width: 100%;
   padding: 30px;
 }
+.clerk-modal,
+.clerk-sign-in,
+.clerk-sign-up {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  min-height: 100vh !important;
+  background-color: #020617; /* optional, רק אם רוצים צבע רקע אחיד */
+}
+
+.clerk-modal .clerk-card,
+.clerk-sign-in .clerk-card,
+.clerk-sign-up .clerk-card {
+  max-width: 400px !important;  /* רוחב הטופס */
+  width: 90% !important;        /* רספונסיבי */
+  margin: auto !important;
+  border-radius: 1rem !important;
+}
 /* ==========================
    Sidebar
 ========================== */
