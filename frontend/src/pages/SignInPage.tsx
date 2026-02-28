@@ -1,6 +1,18 @@
-import React from 'react'
-import { SignIn } from '@clerk/clerk-react'
+import { useClerk, SignedIn } from '@clerk/clerk-react';
 
-const SignInPage = () => <SignIn path="/sign-in" routing="path" />
+const LogoutButton = () => {
+  const clerk = useClerk();
 
-export default SignInPage
+  return (
+    <SignedIn>
+      <button
+        className="logout-btn"
+        onClick={() => clerk.signOut({ redirectUrl: '/' })}
+      >
+        Logout
+      </button>
+    </SignedIn>
+  );
+};
+
+export default LogoutButton;

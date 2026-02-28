@@ -71,9 +71,23 @@ function App() {
         {/* LandingPage פתוח לכל */}
         <Route path="/" element={<LandingPage />} />
 
-        {/* Clerk Auth Pages */}
-        <Route path="/sign-in" element={<SignIn />} />
-        <Route path="/sign-up" element={<SignUp />} />
+        {/* Clerk Auth Pages ממורכזים */}
+        <Route
+          path="/sign-in"
+          element={
+            <div className="auth-page">
+              <SignIn />
+            </div>
+          }
+        />
+        <Route
+          path="/sign-up"
+          element={
+            <div className="auth-page">
+              <SignUp />
+            </div>
+          }
+        />
 
         {/* Protected Routes */}
         <Route
@@ -127,7 +141,7 @@ function App() {
           }
         />
 
-        {/* Redirect if not signed in */}
+        {/* Redirect אם לא מחובר */}
         <Route path="/dashboard" element={<RedirectToSignIn />} />
         <Route path="/monthly-form" element={<RedirectToSignIn />} />
         <Route path="/my-properties" element={<RedirectToSignIn />} />

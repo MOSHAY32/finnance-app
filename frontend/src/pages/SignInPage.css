@@ -1,0 +1,13 @@
+.logout-btn {
+    background-color: #38bdf8;
+    color: #ffffff;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  .logout-btn:hover {
+    background-color: #0ea5e9;
+  }

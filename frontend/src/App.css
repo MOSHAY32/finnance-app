@@ -145,7 +145,21 @@
     box-shadow: 0 4px 12px rgba(0,0,0,0.5);
     border-bottom: 2px solid #2c2e42;
   }
-  
+  /* Wrapper לדפי התחברות */
+.auth-page {
+  display: flex;
+  justify-content: center;   /* מרכז אופקי */
+  align-items: center;       /* מרכז אנכי */
+  height: 100vh;             /* תופס את כל הגובה */
+  background-color: #f0f4f8; /* צבע רקע */
+  padding: 1rem;
+}
+
+/* רוחב מקסימלי לטופס */
+.auth-page .cl-form {
+  width: 100%;
+  max-width: 400px; 
+}
   .top-navbar .logo {
     font-size: 1.5rem;
     font-weight: bold;
