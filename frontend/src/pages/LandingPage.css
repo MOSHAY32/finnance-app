@@ -1,127 +1,303 @@
-/* ====== Global Styles ====== */
-.landing-page {
-  font-family: 'Arial', sans-serif;
-  color: #fff;
-  background: linear-gradient(135deg, #1f1c2c, #928dab);
-  overflow-x: hidden;
+:root {
+  --primary: #010202;
+  --secondary: #a8bada;
+  --light-bg: #f6f8ff;
+  --dark: #111827;
 }
 
-/* ====== Hero Section ====== */
-.hero-section {
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+.hero-subtext,
+.feature-text p,
+.testimonial-card p,
+.testimonial-card span,
+.pricing-card p,
+.pricing-card h3,
+.hero h1,
+.features h2,
+.features h3,
+.testimonials h2,
+.pricing h2,
+.final-cta h2 {
+  color: var(--dark); /* או כל צבע רצוי */
+  -webkit-text-fill-color: unset; /* מבטל כל שקיפות */
+  background: none;
+  text-align: center; /* מבטל כל gradient */
+}
+
+/* ================= LOGO ================= */
+.logo-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+}
+
+.logo-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #7b2ff7, #00c6ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+  box-shadow: 0 12px 30px rgba(123, 47, 247, 0.35);
+  transition: 0.25s ease;
+}
+.logo-icon:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(123, 47, 247, 0.5);
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.logo-my {
+  font-size: 18px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #7b2ff7, #00c6ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 0.5px;
+}
+.logo-money {
+  font-size: 24px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #7b2ff7, #00c6ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  position: fixed;
+  width: 100%;
+  padding: 1rem 5%;
+  display: flex;
+  justify-content: space-between;
+  transition: 0.4s;
+  z-index: 1000;
+}
+.navbar.scrolled {
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+.nav-links a, .nav-links .nav-btn, .btn-login {
+  text-decoration: none;
+  color: var(--dark);
+  padding: 0.6rem 1.2rem;
+  border-radius: 30px;
+  transition: 0.3s;
+
+}
+.nav-links a:hover, .nav-links .nav-btn:hover, .btn-login:hover {
+  background: var(--primary);
+  color: white;
+}
+.feature-img {
+  width: 350px;
+  height: 250px;
+  border-radius: 20px;
+  object-fit: cover;
+  cursor:pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* אנימציה חלקה */
+}
+
+.feature-img:hover {
+  transform: scale(1.05); /* מגדיל 5% בזמן העברת העכבר */
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15); /* מוסיף עומק */
+}
+
+
+/* ================= HERO ================= */
+.hero {
+  padding: 10rem 10% 20rem;
+  text-align: center;
+  background:#F9F5FA;
+}
+.hero h1 {
+  font-size: 3.5rem;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-top: 10%;
+}
+
+
+/* ================= BUTTONS ================= */
+.btn-primary {
+  background: var(--primary);
+  padding: 1rem 2rem;
+  border-radius: 35px;
+  color: white;
+  display: inline-block;
+  text-decoration: none;
+  transition: 0.3s;
+  margin-top: 2%;
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(108,77,255,0.3);
+}
+.btn-secondary {
+  margin-left: 1rem;
+  text-decoration: none;
+  background: var(--primary);
+  padding: 1rem 2rem;
+  border-radius: 35px;
+  color: white;
+  display: inline-block;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(108,77,255,0.3);
+}
+
+/* ================= FEATURES ================= */
+.features {
+  padding: 6rem 5%;
+  background: white;
+}
+.feature-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 4rem 2rem;
-  gap: 2rem;
+  margin-bottom: 5rem;
 }
-
-.hero-content {
-  max-width: 600px;
-  animation: slideInLeft 1s ease-out;
+.feature-row.reverse {
+  flex-direction: row-reverse;
 }
-
-.hero-content h1 {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-}
-
-.hero-content p {
-  font-size: 1.2rem;
-  margin-bottom: 2rem;
-  color: rgba(255,255,255,0.8);
-}
-
-.hero-image img {
-  max-width: 500px;
+.image-placeholder {
+  width: 350px;
+  height: 250px;
+  background: var(--light-bg);
   border-radius: 20px;
-  transition: transform 0.5s ease;
 }
 
-.hero-image img:hover {
-  transform: scale(1.05) rotate(2deg);
-}
-
-/* ====== Features Section ====== */
-.features-section {
-  padding: 4rem 2rem;
+/* ================= TESTIMONIALS ================= */
+.testimonials {
+  padding: 15rem 5%;
+  background: var(--light-bg);
   text-align: center;
-  background: rgba(0,0,0,0.2);
 }
-
-.features-section h2 {
-  font-size: 2.5rem;
-  margin-bottom: 3rem;
-}
-
-.features-grid {
+.testimonial-grid {
   display: flex;
-  gap: 2rem;
   justify-content: center;
+  gap: 2rem;
   flex-wrap: wrap;
 }
-
-.feature-card {
-  background: rgba(255,255,255,0.05);
-  backdrop-filter: blur(10px);
-  border-radius: 20px;
+.testimonial-card {
+  background: white;
   padding: 2rem;
-  width: 250px;
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
-  cursor: pointer;
+  border-radius: 20px;
+  width: 300px;
+  height: 300px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  transition: 0.3s;
+  margin-top: 5%;
+}
+.testimonial-card:hover {
+  transform: translateY(-8px);
 }
 
-.feature-card:hover {
-  transform: translateY(-10px) scale(1.05);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-}
-
-.feature-card img {
-  width: 100px;
-  margin-bottom: 1rem;
-}
-
-/* ====== CTA Section ====== */
-.cta-section {
-  padding: 4rem 2rem;
-  background: linear-gradient(135deg, #ff7e5f, #feb47b);
+/* ================= PRICING ================= */
+.pricing {
+  padding: 10rem 5%;
   text-align: center;
-  animation: fadeIn 1.5s ease;
+  background-color:#fff;
+}
+.pricing-grid {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+.pricing-card {
+  background: white;
+  padding: 3rem;
+  border-radius: 25px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+  width: 300px;
+  transition: transform 0.2s ease; /* אנימציה חלקה */
+  cursor:pointer; 
+  margin-top: 5%;
+  border: 2px solid rgb(225, 218, 218);
+  
 }
 
-.cta-section h2 {
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
-}
-
-.cta-section p {
-  margin-bottom: 2rem;
-  font-size: 1.1rem;
-  color: rgba(255,255,255,0.9);
-}
-
-.cta-btn {
-  padding: 0.75rem 2rem;
-  border: 2px solid rgba(255,255,255,0.8);
-  background: rgba(255,255,255,0.1);
-  border-radius: 50px;
-  font-weight: bold;
-  color: #fff;
+.pricing-card {
+  background: white;
+  padding: 3rem;
+  border-radius: 25px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+  width: 300px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
   cursor: pointer;
-  transition: all 0.4s ease;
+  border: 2px solid rgb(225, 218, 218);
+
 }
 
-.cta-btn:hover {
-  background: rgba(255,255,255,0.3);
+.pricing-card:hover {
   transform: scale(1.05);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.1);
 }
 
-/* ====== Animations ====== */
-@keyframes slideInLeft {
-  0% { opacity: 0; transform: translateX(-50px); }
-  100% { opacity: 1; transform: translateX(0); }
+
+.pricing-card.featured:hover {
+  transform: scale(1.05);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+}
+.price {
+  font-size: 2.5rem;
+  margin: 1rem 0;
 }
 
-@keyframes fadeIn {
-  0% { opacity: 0; }
-  100% { opacity: 1; }
+/* ================= FINAL CTA ================= */
+.final-cta {
+  padding: 10rem;
+  background:#f2f0f5 ;
+  text-align: center;
+  color: white;
 }
+.large {
+  margin-top: 2rem;
+}
+
+/* ================= FOOTER ================= */
+.footer {
+  padding: 3rem 5%;
+  display: flex;
+  justify-content: space-between;
+  background: #06080d;
+  color: white;
+}
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+
+.footer-links a{
+  text-decoration: none; 
+  color: white;
+}
+
+  
+

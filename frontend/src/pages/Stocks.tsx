@@ -1,3 +1,4 @@
+// src/pages/MyStocksPage.tsx
 import { useState, useEffect } from 'react'
 import { DonutChart } from '../components/charts/DonutChart'
 import './Stocks.css'
@@ -10,7 +11,7 @@ type Stock = {
   trend: 'up' | 'down' | 'neutral'
 }
 
-const API_KEY = 'd6gqov9r01qg85gvnig0d6gqov9r01qg85gvnigg'
+const API_KEY = 'd6gqov9r01qg85gvnig0d6gqov9r01qg85nvigg'
 
 async function fetchStockPrice(symbol: string) {
   try {
@@ -30,7 +31,9 @@ function MyStocksPage() {
     { id: 1, name: 'AAPL', valueUSD: 150, valueILS: 555, trend: 'up' },
     { id: 2, name: 'TSLA', valueUSD: 700, valueILS: 2590, trend: 'down' },
   ])
+  const [search, setSearch] = useState('')
 
+  // --- עדכון מחירי המניות כל דקה ---
   const updatePrices = async () => {
     const updated = await Promise.all(
       stocks.map(async (s) => {
@@ -58,12 +61,36 @@ function MyStocksPage() {
     return () => clearInterval(interval)
   }, [])
 
+  // --- הוספת מניה ידנית ---
   const handleAddStock = () => {
     const nextId = stocks.length ? Math.max(...stocks.map((s) => s.id)) + 1 : 1
     setStocks([
       ...stocks,
       { id: nextId, name: '', valueUSD: 0, valueILS: 0, trend: 'neutral' },
     ])
+  }
+
+  // --- חיפוש מניה בינלאומית והוספתה ---
+  const handleSearch = async () => {
+    if (!search) return
+    const symbol = search.toUpperCase()
+    const priceUSD = await fetchStockPrice(symbol)
+    if (priceUSD === 0) {
+      alert('Stock not found or invalid symbol')
+      return
+    }
+    const nextId = stocks.length ? Math.max(...stocks.map((s) => s.id)) + 1 : 1
+    setStocks([
+      ...stocks,
+      {
+        id: nextId,
+        name: symbol,
+        valueUSD: priceUSD,
+        valueILS: +(priceUSD * 3.7).toFixed(2),
+        trend: 'neutral',
+      },
+    ])
+    setSearch('')
   }
 
   const handleDeleteStock = (id: number) => {
@@ -157,9 +184,19 @@ function MyStocksPage() {
             </div>
           ))}
         </div>
-        <button className="add-row-btn" onClick={handleAddStock}>
-          + Add stock
-        </button>
+
+        {/* כפתור Add + חיפוש בתחתית הטבלה, בשורה אחת */}
+        <div className="stocks-controls">
+          <button className="add-row-btn" onClick={handleAddStock}>
+            + Add stock
+          </button>
+          <input
+            className="stocks-input search-input"
+            placeholder="Search symbol"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
       </div>
     </div>
   )
