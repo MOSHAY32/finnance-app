@@ -147,7 +147,7 @@ export default function LandingPage() {
       {/* ================= FOOTER ================= */}
       <footer className="footer">
         <div className="logo-box">
-          <div className="logo-icon">💰</div>
+          <div className="logo-icon">MM</div>
           <div className="logo-text">
             <span className="logo-my">My</span>
             <span className="logo-money">Money</span>
