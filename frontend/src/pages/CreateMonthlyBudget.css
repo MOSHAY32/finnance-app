@@ -1,131 +1,262 @@
 /* ====== Grid ראשי ====== */
 .page-grid {
-    display: flex;
-    justify-content: center;
-    padding: 2rem;
-    font-family: Arial, sans-serif;
-    color: #f0f0f0; /* לבן רך יותר */
-    background: #121212; /* רקע כהה נעים */
-    min-height: 100vh;
-  }
-  
-  /* ====== עמודת טופס ====== */
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+  font-family: Arial, sans-serif;
+  color: #f0f0f0;
+  background: #121212;
+  min-height: 100vh;
+}
+
+/* ====== עמודת טופס ====== */
+.form-exspeolumn {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ====== כותרת ====== */
+.seexspetion-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: #e0e0e0;
+}
+
+.muted.small {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ====== כרטיסי טופס ====== */
+.form-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ====== שדות קלט ====== */
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.field-label {
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.field-input,
+.field-textarea,
+.row-input,
+.row-amount {
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f0f0f0;
+  outline: none;
+  font-size: 0.95rem;
+}
+
+.field-input:focus,
+.field-textarea:focus,
+.row-input:focus,
+.row-amount:focus {
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* ====== שורות הכנסה והוצאה ====== */
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.button-row {
+  display: flex;
+  gap: 0.25rem;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.button-row .add-row-btn {
+  flex: none;
+  width: auto;
+  margin: 0;
+}
+
+.add-row-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f0f0f0;
+  font-weight: bold;
+  border-radius: 30px;
+  cursor: pointer;
+  flex: none;
+  transition: all 0.2s ease;
+}
+
+.add-row-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.form-card > .add-row-btn {
+  margin-right: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* ====== סיכום ====== */
+.summaryBox {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1rem;
+  border-radius: 10px;
+  margin-top: 1rem;
+  color: #f0f0f0;
+}
+
+/* ================== RESPONSIVE ================== */
+
+/* טאבלט */
+@media (max-width: 1024px) {
   .form-exspeolumn {
-    width: 100%;
-    max-width: 900px;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
+    max-width: 700px;
   }
-  
-  /* ====== כותרת ====== */
+
   .seexspetion-title {
-    font-size: 1.8rem;
-    font-weight: 600;
-    margin-bottom: 0.3rem;
-    color: #e0e0e0;
+    font-size: 1.6rem;
   }
-  
-  .muted.small {
-    font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.6); /* רך ושקוף */
-  }
-  
-  /* ====== כרטיסי טופס ====== */
-  .form-card {
-    background: rgba(255, 255, 255, 0.05); /* שקוף מאוד */
-    border-radius: 12px;
-    padding: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-  
-  /* ====== שדות קלט ====== */
-  .field {
-    display: flex;
-    flex-direction: column;
-  }
-  
-  .field-label {
-    font-size: 0.95rem;
-    margin-bottom: 0.25rem;
-    color: rgba(255, 255, 255, 0.7);
-  }
-  
+
   .field-input,
   .field-textarea,
   .row-input,
   .row-amount {
-    padding: 0.5rem 0.75rem;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    background: rgba(255, 255, 255, 0.05); /* שקוף מאוד */
-    color: #f0f0f0; /* לבן רך */
-    outline: none;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
+    padding: 0.45rem 0.65rem;
   }
-  
-  .field-input:focus,
-  .field-textarea:focus,
-  .row-input:focus,
-  .row-amount:focus {
-    border-color: rgba(255, 255, 255, 0.6);
+
+  .add-row-btn {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.9rem;
   }
-  
-  /* ====== שורות הכנסה והוצאה ====== */
-  .rows {
-    display: flex;
+}
+/* הכפתור למחיקה */
+.assets-delete-btn {
+  background: transparent;
+  border: none;
+  color: #ff5555;
+  cursor: pointer;
+  font-size: 1.3rem;
+  padding: 0.2rem 0.5rem; /* מוסיף קצת שטח ללחיצה */
+  border-radius: 6px; /* עגול קל */
+  transition: background 0.2s ease;
+}
+
+.assets-delete-btn:hover {
+  background: rgba(255, 85, 85, 0.2);
+}
+
+/* ====== RESPONSIVE ====== */
+
+/* מובייל קטן */
+@media (max-width: 480px) {
+  .assets-delete-btn {
+    font-size: 1.5rem;      /* מעט גדול יותר */
+    padding: 0.3rem 0.8rem; /* שטח לחיצה יותר נוח */
+  }
+}
+
+/* מובייל גדול */
+@media (max-width: 768px) {
+  .form-exspeolumn {
+    max-width: 100%;
+    padding: 0 1rem;
+  }
+
+  .seexspetion-title {
+    font-size: 1.4rem;
+    text-align: center;
+  }
+
+  .row {
     flex-direction: column;
     gap: 0.5rem;
   }
-  
-  .row {
-    display: flex;
-    gap: 0.5rem;
-    flex-wrap: wrap; /* אם המסך קטן, השדות ירדו שורה */
+
+  .field-input,
+  .field-textarea,
+  .row-input,
+  .row-amount {
+    width: 100%;
   }
+
   .button-row {
-    display: flex;
-    gap: 0.25rem; /* רווח קטן מאוד בין הכפתורים */
-    justify-content: flex-start; /* מתחילים מהצד השמאלי */
-    align-items: center; /* מיושר אנכית */
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: stretch;
   }
-  
-  .button-row .add-row-btn {
-    flex: none; /* לא מתרחב */
-    width: auto; /* רוחב טבעי */
-    margin: 0; /* מבטל כל margin פנימי */
-  }
-  
+
   .add-row-btn {
-    padding: 0.5rem 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    background: rgba(255, 255, 255, 0.05);
-    color: #f0f0f0;
-    font-weight: bold;
-    border-radius: 30px;
-    cursor: pointer;
-    flex: none;             /* למנוע מהכפתור להתפרס על כל השורה */
-    transition: all 0.2s ease;
+    width: 100%;
+    text-align: center;
   }
-  
-  .add-row-btn:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* מובייל קטן */
+@media (max-width: 480px) {
+  .seexspetion-title {
+    font-size: 1.2rem;
   }
-  
-  /* סדר כפתורים בשורה */
-  .form-card > .add-row-btn {
-    margin-right: 0.5rem;
-    margin-top: 0.5rem;
+
+  .field-label {
+    font-size: 0.85rem;
   }
-  
-  /* ====== סיכום ====== */
+
+  .field-input,
+  .field-textarea,
+  .row-input,
+  .row-amount {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.6rem;
+  }
+
+  .add-row-btn {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+  }
+
   .summaryBox {
-    background: rgba(255, 255, 255, 0.05);
-    padding: 1rem;
-    border-radius: 10px;
-    margin-top: 1rem;
-    color: #f0f0f0;
+    font-size: 0.9rem;
   }
+}
+/* ====== button-row רספונסיבי ====== */
+@media (max-width: 768px) {
+  .button-row {
+    flex-direction: column;      /* כפתורים אחד מעל השני */
+    gap: 0.75rem;                /* רווח גדול יותר בין הכפתורים */
+    align-items: center;         /* מרכזים באמצע */
+    width: 100%;                 /* כדי לאפשר כפתורים רחבים */
+  }
+
+  .button-row .add-row-btn {
+    width: 100%;                  /* כל כפתור תופס 80% מהרוחב */
+    text-align: center;
+    font-size: 1rem;             /* קצת יותר גדול ונוח */
+    padding: 0.6rem 1.2rem;      /* שטח לחיצה נוח יותר */
+  }
+}

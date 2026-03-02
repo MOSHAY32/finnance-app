@@ -5,7 +5,7 @@
   align-items: center;
   width: 100%;
   min-height: 100vh;
-  padding: 2rem 5%; /* נותן קצת מרווח צדדי */
+  padding: 2rem 5%;
   background: rgba(0, 0, 0, 0.05);
   font-family: 'Arial', sans-serif;
   color: #fff;
@@ -14,14 +14,14 @@
 /* ====== כרטיסים (Total Assets וכו') ====== */
 .assets-card-wrapper {
   width: 100%;
-  max-width: 1000px; /* יותר רחב */
+  max-width: 1000px;
   margin: 0 auto 2rem auto;
 }
 
 .asset-card {
   background: #1a1a2e;
   border-radius: 12px;
-  padding: 2rem 3rem; /* יותר פנימי */
+  padding: 2rem 3rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -35,12 +35,12 @@
 }
 
 .asset-card-label {
-  font-size: 1rem; /* מעט יותר גדול */
+  font-size: 1rem;
   color: #ccc;
 }
 
 .asset-card-value {
-  font-size: 3rem; /* גדול יותר */
+  font-size: 3rem;
   font-weight: bold;
   color: #fff;
 }
@@ -48,7 +48,7 @@
 /* ====== טבלה ====== */
 .assets-table-wrapper {
   width: 100%;
-  max-width: 1000px; /* יותר רחב */
+  max-width: 1000px;
   margin: 0 auto;
 }
 
@@ -57,12 +57,12 @@
   flex-direction: column;
   gap: 1rem;
   margin: 1.5rem auto;
-  max-width: 100%; /* יתפוס את כל הרוחב */
+  max-width: 100%;
 }
 
 .assets-header-row {
   display: grid;
-  grid-template-columns: 3fr 1fr 0.5fr; /* יותר מקום לעמודה הראשונה */
+  grid-template-columns: 3fr 1fr 0.5fr;
   font-weight: bold;
   font-size: 1rem;
   border-bottom: 1px solid #555;
@@ -110,12 +110,100 @@
   cursor: pointer;
   font-weight: bold;
   margin-top: 1rem;
-  align-self: flex-start; /* מיישר לשמאל */
+  align-self: flex-start;
 }
 
 /* ====== PieChart ====== */
 .assets-donut {
   width: 100%;
-  max-width: 600px; /* יותר רחב */
+  max-width: 600px;
   margin: 2rem auto;
+}
+
+/* ================== RESPONSIVE ================== */
+
+/* טאבלט */
+@media (max-width: 1024px) {
+  .asset-card {
+    padding: 1.5rem 2rem;
+  }
+
+  .asset-card-value {
+    font-size: 2.5rem;
+  }
+
+  .assets-header-row,
+  .assets-row {
+    grid-template-columns: 2.5fr 1fr 0.5fr;
+  }
+
+  .assets-input {
+    padding: 0.6rem 0.8rem;
+  }
+
+  .assets-donut {
+    max-width: 500px;
+  }
+}
+
+/* מובייל גדול */
+@media (max-width: 768px) {
+  .assets-card-wrapper,
+  .assets-table-wrapper {
+    padding: 0 1rem;
+  }
+
+  .asset-card {
+    padding: 1.2rem 1.5rem;
+  }
+
+  .asset-card-value {
+    font-size: 2rem;
+  }
+
+  .assets-header-row,
+  .assets-row {
+    grid-template-columns: 2fr 1fr 0.5fr;
+    font-size: 0.9rem;
+  }
+
+  .assets-input {
+    padding: 0.5rem 0.7rem;
+  }
+
+  .add-row-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .assets-donut {
+    max-width: 400px;
+  }
+}
+
+/* מובייל קטן */
+@media (max-width: 480px) {
+  .asset-card-value {
+    font-size: 1.5rem;
+  }
+
+  .assets-header-row,
+  .assets-row {
+    grid-template-columns: 1.5fr 1fr 0.5fr;
+    font-size: 0.85rem;
+  }
+
+  .assets-input {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.85rem;
+  }
+
+  .add-row-btn {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .assets-donut {
+    max-width: 300px;
+  }
 }

@@ -283,3 +283,85 @@
       grid-template-columns: 1fr;
     }
   }
+
+
+  /* ===== Responsive Sidebar & Navbar ===== */
+@media (max-width: 768px) {
+  /* Navbar stacked vertically */
+  .top-navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .top-navbar nav ul {
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  /* Grid cards */
+  .grid-3, .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  /* Sidebar hidden by default on mobile */
+  .sidebar {
+    position: fixed;
+    left: -250px; /* מוסתר */
+    top: 0;
+    height: 100%;
+    width: 250px;
+    background-color: #1a1c2c;
+    z-index: 999;
+    padding: 2rem 1rem;
+    transition: left 0.3s ease;
+  }
+
+  /* Sidebar active */
+  .sidebar.active {
+    left: 0;
+  }
+
+  /* Hamburger button */
+  .hamburger-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: #6366f1;
+    color: #fff;
+    font-size: 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 1000;
+  }
+
+  /* Content shift when sidebar open */
+  .app-shell.sidebar-active .main {
+    margin-left: 250px;
+    transition: margin-left 0.3s ease;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .top-navbar {
+    padding: 0.5rem 1rem;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  .logo-text .logo-money {
+    font-size: 20px;
+  }
+
+  .logo-text .logo-my {
+    font-size: 14px;
+  }
+}
+
+  

@@ -12,6 +12,7 @@ import feature4 from "../assets/feature4.jpg";
 
 export default function LandingPage() {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -24,7 +25,6 @@ export default function LandingPage() {
     show: { opacity: 1, y: 0, transition: { duration: 0.7 } }
   };
 
-  // מערך התמונות ל-Features
   const featureImages = [feature1, feature2, feature3, feature4];
 
   return (
@@ -39,7 +39,16 @@ export default function LandingPage() {
             <span className="logo-money">Money</span>
           </div>
         </div>
-        <div className="nav-links">
+
+        {/* Hamburger button */}
+        <div className="hamburger" onClick={() => setMenuOpen(!menuOpen)}>
+          <div className={`bar ${menuOpen ? "open" : ""}`}></div>
+          <div className={`bar ${menuOpen ? "open" : ""}`}></div>
+          <div className={`bar ${menuOpen ? "open" : ""}`}></div>
+        </div>
+  
+
+        <div className={`nav-links ${menuOpen ? "active" : ""}`}>
           <a href="#features">Features</a>
           <a href="#pricing">Pricing</a>
           <Link to="/sign-in" className="btn-login">Login</Link>
@@ -111,15 +120,13 @@ export default function LandingPage() {
         </div>
       </section>
 
-         {/* ================= FINAL CTA ================= */}
-         <section className="final-cta">
+      {/* ================= FINAL CTA ================= */}
+      <section className="final-cta">
         <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={fadeUp}>
           <h2>Ready to grow smarter?</h2>
           <Link to="/sign-up" className="btn-primary large">Create Free Account</Link>
         </motion.div>
       </section>
-
-      
 
       {/* ================= PRICING ================= */}
       <section id="pricing" className="pricing">
@@ -142,8 +149,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-   
-
       {/* ================= FOOTER ================= */}
       <footer className="footer">
         <div className="logo-box">
@@ -158,9 +163,8 @@ export default function LandingPage() {
           <a href="#">Privacy</a>
           <a href="#">Terms</a>
           <a href="#">Support</a>
-  </div>
-</footer>
-
+        </div>
+      </footer>
     </div>
   );
 }
