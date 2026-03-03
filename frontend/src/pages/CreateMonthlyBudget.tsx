@@ -115,7 +115,36 @@ function MonthlyFormPage() {
   const totalExpenses = expenseRows.reduce((sum, r) => sum + (Number.isFinite(r.amount) ? r.amount : 0), 0)
   const balance = totalIncome - totalExpenses
 
+  // ---------------- API POST FUNCTION ----------------
+  const handleSendToBackend = async () => {
+    try {
+      const payload = {
+        month,
+        notes,
+        expenseNotes,
+        incomeRows,
+        expenseRows,
+        totalIncome,
+        totalExpenses,
+        balance,
+      }
+
+      const response = await fetch('http://localhost:5000/api/reports', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+
+      if (!response.ok) throw new Error('Failed to save report to backend')
+      console.log('Report saved to backend successfully')
+    } catch (err) {
+      console.error('Backend API error:', err)
+    }
+  }
+
   const handleDownloadPDF = async () => {
+    await handleSendToBackend(); // שולח קודם ל-Backend
+
     try {
       const safeIncomeRows = incomeRows.map(r => ({
         id: r.id,
