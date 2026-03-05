@@ -1,0 +1,112 @@
+// routes/report.js
+import express from "express";
+import Report from "../models/report.js";
+import { requireAuth } from "@clerk/express";
+
+const router = express.Router();
+
+/**
+ * POST /api/reports
+ * יצירת דוח חודשי חדש
+ */
+router.post("/", requireAuth(), async (req, res) => {
+  try {
+    // תוודא שהמשתמש מחובר
+    if (!req.auth || !req.auth.userId) {
+      return res.status(401).json({ message: "User not authenticated" });
+    }
+
+    const userId = req.auth.userId;
+
+    const {
+      month,
+      notes,
+      expenseNotes,
+      incomeRows,
+      expenseRows,
+      totalIncome,
+      totalExpenses,
+      balance,
+    } = req.body;
+
+    const newReport = new Report({
+      userId,
+      month,
+      notes,
+      expenseNotes,
+      incomeRows,
+      expenseRows,
+      totalIncome,
+      totalExpenses,
+      balance,
+    });
+
+    const savedReport = await newReport.save();
+    console.log("✅ Report saved:", savedReport._id, "for user:", userId);
+    res.status(201).json(savedReport);
+  } catch (err) {
+    console.error("❌ Error saving report:", err);
+    res.status(500).json({ message: "Error saving report" });
+  }
+});
+
+/**
+ * GET /api/reports/monthly
+ * החזרת הדוח החודשי האחרון עבור המשתמש
+ * אם אין דוחות, מחזיר default data
+ */
+router.get("/monthly", requireAuth(), async (req, res) => {
+  try {
+    if (!req.auth || !req.auth.userId) {
+      return res.status(401).json({ message: "User not authenticated" });
+    }
+
+    const userId = req.auth.userId;
+
+    // מוודא שהשאילתה מחוברת למסד הנתונים
+    const reports = await Report.find({ userId })
+      .sort({ createdAt: -1 })
+      .limit(1);
+
+    if (!reports.length) {
+      console.log("ℹ️ No reports found for user:", userId);
+      // אין דוחות – מחזירים default data
+      return res.json({
+        totalBalance: 0,
+        monthIncome: 0,
+        monthExpenses: 0,
+        monthName: '',
+        categories: [
+          { name: 'Rent', spent: 0, budget: 0 },
+          { name: 'Groceries', spent: 0, budget: 0 },
+          { name: 'Transport', spent: 0, budget: 0 },
+          { name: 'Fun', spent: 0, budget: 0 },
+          { name: 'Health', spent: 0, budget: 0 },
+        ],
+        incomeTrend: [0, 0, 0, 0, 0],
+      });
+    }
+
+    const latestReport = reports[0]; // הדוח האחרון
+    const data = {
+      totalBalance: latestReport.balance || 0,
+      monthIncome: latestReport.totalIncome || 0,
+      monthExpenses: latestReport.totalExpenses || 0,
+      monthName: latestReport.month || '',
+      categories: latestReport.expenseRows.map(r => ({
+        name: r.description,
+        spent: r.amount,
+        budget: r.amount,
+      })),
+      incomeTrend: latestReport.incomeRows.map(r => r.amount) || [],
+    };
+
+    console.log("ℹ️ Dashboard data returned for user:", userId);
+    res.json(data);
+  } catch (err) {
+    console.error("❌ Error fetching dashboard data:", err);
+    res.status(500).json({ message: "Error fetching dashboard data" });
+  }
+});
+
+export default router;

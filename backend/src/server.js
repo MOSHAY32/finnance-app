@@ -1,26 +1,41 @@
+// src/server.js
 import express from "express";
 import cors from "cors";
-import mongoose from "mongoose";
 import dotenv from "dotenv";
-// import { clerkMiddleware, requireAuth } from "@clerk/express"; // ❌ אל תייבא את middleware
+import { clerkMiddleware } from "@clerk/express";
+import { connectDB } from "./db.js";
+
+import reportsRoutes from "./routes/report.js";
+import propertiesRoutes from "./routes/properties.js";
+import stocksRoutes from "./routes/stocks.js";
+import dashboardRoutes from "./routes/dashboard.js";
 
 dotenv.config();
 
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use(clerkMiddleware());
 
-// ✅ אין clerkMiddleware ב-backend, רק routes מוגנים עם requireAuth (אם אתה רוצה)
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log("MongoDB Connected"))
-  .catch(err => console.log(err));
+// Route registration
+app.use("/api/reports", reportsRoutes);
+app.use("/api/properties", propertiesRoutes);
+app.use("/api/stocks", stocksRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
+// Test endpoint
 app.get("/", (req, res) => res.send("Backend is running 🚀"));
 
-// לדוגמא, אם אתה רוצה route מוגן:
-// app.get("/api/protected", requireAuth(), (req, res) => {
-//   res.json({ message: "Authenticated!", userId: req.auth.userId });
-// });
-
+// מחכה לחיבור MongoDB לפני שמרימים את השרת
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on PORT ${PORT}`));
+
+async function startServer() {
+  try {
+    await connectDB();
+    app.listen(PORT, () => console.log(`Server running on PORT ${PORT}`));
+  } catch (err) {
+    console.error("Server failed to start:", err);
+  }
+}
+
+startServer();

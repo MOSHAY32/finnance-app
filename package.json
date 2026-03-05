@@ -12,13 +12,25 @@
     "@clerk/clerk-react": "^5.61.3",
     "@react-pdf/renderer": "^4.3.2",
     "apexcharts": "^5.6.0",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
     "framer-motion": "^12.34.3",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.23.0",
     "react": "^18.3.1",
     "react-apexcharts": "^2.0.1",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^25.3.3",
     "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3"
+    "@types/react-dom": "^19.2.3",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.9.3"
   }
 }
