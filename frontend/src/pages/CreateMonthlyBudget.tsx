@@ -129,7 +129,7 @@ function MonthlyFormPage() {
         balance,
       }
 
-      const response = await fetch('http://localhost:5000/api/reports', {
+      const response = await fetch('http://localhost:5000/api/report', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),

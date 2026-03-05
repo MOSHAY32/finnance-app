@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react'
 import { DonutChart } from '../components/charts/DonutChart'
 import './Stocks.css'
+import { StockModal } from '../components/charts/StockModal'
 
 type Stock = {
   id: number
@@ -44,7 +45,6 @@ function loadStocksFromStorage(): Stock[] | null {
 }
 
 function MyStocksPage() {
-  // נטען קודם מה־localStorage אם קיים
   const [stocks, setStocks] = useState<Stock[]>(() => {
     const stored = loadStocksFromStorage()
     return stored ?? [
@@ -55,7 +55,6 @@ function MyStocksPage() {
 
   const [search, setSearch] = useState('')
 
-  // --- עדכון מחירי המניות כל דקה ---
   const updatePrices = async () => {
     const updated = await Promise.all(
       stocks.map(async (s) => {
@@ -76,7 +75,7 @@ function MyStocksPage() {
       })
     )
     setStocks(updated)
-    saveStocksToStorage(updated) // שמירה אחרי עדכון
+    saveStocksToStorage(updated)
   }
 
   useEffect(() => {
@@ -85,7 +84,6 @@ function MyStocksPage() {
     return () => clearInterval(interval)
   }, [])
 
-  // --- הוספת מניה ידנית ---
   const handleAddStock = () => {
     const nextId = stocks.length ? Math.max(...stocks.map((s) => s.id)) + 1 : 1
     const newStock: Stock = { id: nextId, name: '', valueUSD: 0, valueILS: 0, trend: 'neutral' }
@@ -94,7 +92,6 @@ function MyStocksPage() {
     saveStocksToStorage(updated)
   }
 
-  // --- חיפוש מניה אמיתית לפי סימול ---
   const handleSearch = async () => {
     if (!search) return
     const symbol = search.toUpperCase()
@@ -147,6 +144,12 @@ function MyStocksPage() {
     color: `hsl(${(i * 60) % 360}, 70%, 50%)`,
   }))
 
+  const [modalStock, setModalStock] = useState<string | null>(null)
+
+  const handleOpenModal = (symbol: string) => {
+    setModalStock(symbol)
+  }
+
   return (
     <div className="stocks-layout">
       <h1>My Stocks</h1>
@@ -162,7 +165,7 @@ function MyStocksPage() {
           <div className="stocks-header-row">
             <span>Stock</span>
             <span>Value USD</span>
-            <span>Value ILS</span>
+            <span style={{ textAlign: 'center' }}>Value ILS</span>
             <span style={{ textAlign: 'center' }}>Trend</span>
             <span />
           </div>
@@ -202,6 +205,14 @@ function MyStocksPage() {
               />
               <button
                 type="button"
+                className="stocks-details-btn"
+                onClick={() => handleOpenModal(s.name)}
+              >
+                Graph
+              </button>
+
+              <button
+                type="button"
                 className="stocks-delete-btn"
                 onClick={() => handleDeleteStock(s.id)}
               >
@@ -212,9 +223,6 @@ function MyStocksPage() {
         </div>
 
         <div className="stocks-controls">
-          <button className="btn-primary" onClick={handleAddStock}>
-            + Add Stock
-          </button>
           <div className="search-bar">
             <input
               type="text"
@@ -232,6 +240,15 @@ function MyStocksPage() {
           </div>
         </div>
       </div>
+
+      {/* ----- Stock Modal ----- */}
+      {modalStock && (
+        <StockModal
+          symbol={modalStock}
+          onClose={() => setModalStock(null)}
+          data={[]} // כרגע ריק, רק לראות את החלון
+        />
+      )}
     </div>
   )
 }

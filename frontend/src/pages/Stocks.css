@@ -27,13 +27,25 @@
 .stocks-header-row,
 .stocks-row {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 0.5fr 0.5fr;
+  grid-template-columns: 2fr 1fr 1fr 0.5fr 0.7fr 0.5fr; /* 6 עמודות */
   gap: 0.5rem;
   align-items: center;
 }
 
+.stocks-header-row span {
+  font-weight: bold;
+}
+
+.stocks-header-row span:nth-child(2),
+.stocks-header-row span:nth-child(3)
+.stocks-header-row span:nth-child(4),
+.stocks-header-row span:nth-child(5),
+.stocks-header-row span:nth-child(6) {
+  text-align: center; /* Trend, Graph, Delete */
+}
+
 .stocks-input {
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 0.5rem;
   border-radius: 30px;
   border: 1px solid #fff;
   background: transparent;
@@ -298,3 +310,27 @@
     align-items: center;
   }
 }
+
+.stocks-chart{
+  width:160px;
+  height:60px;
+  }
+
+  .stocks-details-btn {
+    background-color: #4ade80;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 0; /* נשאיר padding אפס כי נשתמש בגובה/רוחב */
+    width: 28px;
+    height: 28px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    border-radius: 30px;
+  
+    display: flex;            /* חשוב! */
+    align-items: center;      /* מרכז אנכי */
+    justify-content: center;  /* מרכז אופקי */
+    transition: background 0.2s ease;
+  }
+  
