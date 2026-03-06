@@ -1,8 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useAuth } from "@clerk/clerk-react";
 import { DonutChart } from "../components/charts/DonutChart";
 import { AssetCard } from "../components/AssetCard";
 import "./MyPropertiesPage.css";
+
 
 type Asset = {
   _id: string;
@@ -17,10 +18,12 @@ function MyPropertiesPage() {
   const [newAssetValue, setNewAssetValue] = useState("");
 
   // סך הנכסים
-  const totalAssets = assets.reduce(
+  const totalAssets = useMemo(() => {
+  return assets.reduce(
     (sum, a) => sum + (Number.isFinite(a.valueILS) ? a.valueILS : 0),
     0
   );
+}, [assets]);
 
   // Fetch assets מהשרת
   const fetchAssets = async () => {
@@ -34,8 +37,7 @@ function MyPropertiesPage() {
         setAssets(
           data.map((a) => ({
             ...a,
-            valueILS: Number(a.valueILS) || 0, // להבטיח number
-          }))
+            valueILS: Number(a.valueILS ?? a.value ?? 0),          }))
         );
       } else {
         setAssets([]);
@@ -59,7 +61,7 @@ function MyPropertiesPage() {
       },
       body: JSON.stringify({
         name: newAssetName,
-        valueILS: Number(newAssetValue) || 0, // שולח valueILS ל-backend
+        valueILS: Number(newAssetValue) || 0, 
       }),
     })
 

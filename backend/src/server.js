@@ -13,12 +13,18 @@ import dashboardRoutes from "./routes/dashboard.js";
 dotenv.config();
 
 const app = express();
-app.use(cors());
+
+// 👇 הגדרת CORS עם cookies
+app.use(cors({
+  origin: "http://localhost:3000", // הפורט של React
+  credentials: true,
+}));
+
 app.use(express.json());
 app.use(clerkMiddleware());
 
 // Route registration
-app.use("/api/reports", reportsRoutes);
+app.use("/api/report", reportsRoutes);
 app.use("/api/properties", propertiesRoutes);
 app.use("/api/stocks", stocksRoutes);
 app.use("/api/dashboard", dashboardRoutes);

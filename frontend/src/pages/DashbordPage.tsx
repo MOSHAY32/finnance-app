@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { DonutChart } from '../components/charts/DonutChart'
 import { AssetCard } from '../components/AssetCard'
 import axios from 'axios'
+import { useAuth } from "@clerk/clerk-react"
 
 interface Category {
   name: string
@@ -50,13 +51,18 @@ function DashboardPage() {
   const [data, setData] = useState<DashboardData>(defaultData)
   const [loading, setLoading] = useState(true)
   const [totalAssets, setTotalAssets] = useState(0)
+  const { getToken } = useAuth() // 👈 לקבל token של Clerk
 
   // הבאת דוחות מה-API
   useEffect(() => {
     const fetchDashboard = async () => {
       try {
-        const res = await axios.get('/api/reports/monthly')
+        const token = await getToken({ template: "default" })
+        const res = await axios.get('http://localhost:5000/api/report/monthly', {
+          headers: { Authorization: `Bearer ${token}` },
+        })
         if (res.data) setData(res.data)
+        console.log("✅ Dashboard data:", res.data)
       } catch (error) {
         console.error('Error fetching dashboard data:', error)
       } finally {
@@ -64,8 +70,9 @@ function DashboardPage() {
       }
     }
     fetchDashboard()
-  }, [])
+  }, [getToken])
 
+  // חישוב נכסים
   useEffect(() => {
     const saved = localStorage.getItem('myAssets')
     if (saved) {
@@ -77,6 +84,7 @@ function DashboardPage() {
 
   if (loading) return <p>Loading...</p>
 
+  // הגדרת סגמנטים לגרף donut
   const donutSegments: DonutSegment[] = data.categories.map((c, i) => ({
     label: c.name,
     value: c.spent,
@@ -113,7 +121,7 @@ function DashboardPage() {
           </p>
           <div className="categories">
             {data.categories.map((c) => {
-              const percent = Math.min(100, Math.round((c.spent / c.budget) * 100))
+              const percent = c.budget > 0 ? Math.min(100, Math.round((c.spent / c.budget) * 100)) : 0
               return (
                 <div key={c.name} className="category-row">
                   <div className="category-header">

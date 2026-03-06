@@ -107,6 +107,11 @@
   font-size: 1.3rem;
 }
 
+.add-asset-row{
+  display: flex;
+  gap: 1rem;
+}
+
 .add-row-btn {
   padding: 0.6rem 1.5rem;
   background: transparent;

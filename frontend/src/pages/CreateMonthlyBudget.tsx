@@ -1,24 +1,25 @@
+// MonthlyFormPage.tsx
 import React, { useState } from 'react';
 import { Document, Page, Text, View, StyleSheet, pdf } from '@react-pdf/renderer';
-import './CreateMonthlyBudget.css'
+import './CreateMonthlyBudget.css';
 
 type LineItem = {
-  id: number
-  description: string
-  category: string
-  amount: number
-}
+  id: number;
+  description: string;
+  category: string;
+  amount: number;
+};
 
 type MonthlyReportPDFProps = {
-  month: string
-  notes: string
-  expenseNotes: string
-  incomeRows: LineItem[]
-  expenseRows: LineItem[]
-  totalIncome: number
-  totalExpenses: number
-  balance: number
-}
+  month: string;
+  notes: string;
+  expenseNotes: string;
+  incomeRows: LineItem[];
+  expenseRows: LineItem[];
+  totalIncome: number;
+  totalExpenses: number;
+  balance: number;
+};
 
 const styles = StyleSheet.create({
   page: { padding: 40, fontSize: 11 },
@@ -32,7 +33,7 @@ const styles = StyleSheet.create({
   col2: { width: '30%' },
   col3: { width: '30%', textAlign: 'right' },
   summaryBox: { marginTop: 25, padding: 12, border: '1 solid black' },
-})
+});
 
 const MonthlyReportPDF = ({
   month,
@@ -58,7 +59,7 @@ const MonthlyReportPDF = ({
           <Text style={styles.col2}>Category</Text>
           <Text style={styles.col3}>Amount (₪)</Text>
         </View>
-        {incomeRows.map(row => (
+        {incomeRows.map((row) => (
           <View key={row.id} style={styles.tableRow}>
             <Text style={styles.col1}>{row.description}</Text>
             <Text style={styles.col2}>{row.category}</Text>
@@ -75,7 +76,7 @@ const MonthlyReportPDF = ({
           <Text style={styles.col2}>Category</Text>
           <Text style={styles.col3}>Amount (₪)</Text>
         </View>
-        {expenseRows.map(row => (
+        {expenseRows.map((row) => (
           <View key={row.id} style={styles.tableRow}>
             <Text style={styles.col1}>{row.description}</Text>
             <Text style={styles.col2}>{row.category}</Text>
@@ -92,15 +93,15 @@ const MonthlyReportPDF = ({
       </View>
     </Page>
   </Document>
-)
+);
 
-function MonthlyFormPage() {
-  const [month, setMonth] = useState('')
-  const [notes, setNotes] = useState('')
-  const [expenseNotes, setExpenseNotes] = useState('')
+export default function MonthlyFormPage() {
+  const [month, setMonth] = useState('');
+  const [notes, setNotes] = useState('');
+  const [expenseNotes, setExpenseNotes] = useState('');
   const [incomeRows, setIncomeRows] = useState<LineItem[]>([
     { id: 1, description: 'Salary', category: 'Main job', amount: 0 },
-  ])
+  ]);
   const [expenseRows, setExpenseRows] = useState<LineItem[]>([
     { id: 1, description: 'Rent', category: ' ', amount: 0 },
     { id: 2, description: 'Gas', category: ' ', amount: 0 },
@@ -109,64 +110,51 @@ function MonthlyFormPage() {
     { id: 5, description: 'Medication', category: '', amount: 0 },
     { id: 6, description: 'Car', category: '', amount: 0 },
     { id: 7, description: 'Other fixed expenses', category: 'Fixed', amount: 0 },
-  ])
+  ]);
 
-  const totalIncome = incomeRows.reduce((sum, r) => sum + (Number.isFinite(r.amount) ? r.amount : 0), 0)
-  const totalExpenses = expenseRows.reduce((sum, r) => sum + (Number.isFinite(r.amount) ? r.amount : 0), 0)
-  const balance = totalIncome - totalExpenses
+  const totalIncome = incomeRows.reduce((sum, r) => sum + (Number.isFinite(r.amount) ? r.amount : 0), 0);
+  const totalExpenses = expenseRows.reduce((sum, r) => sum + (Number.isFinite(r.amount) ? r.amount : 0), 0);
+  const balance = totalIncome - totalExpenses;
 
-  // ---------------- API POST FUNCTION ----------------
-  const handleSendToBackend = async () => {
-    try {
-      const payload = {
-        month,
-        notes,
-        expenseNotes,
-        incomeRows,
-        expenseRows,
-        totalIncome,
-        totalExpenses,
-        balance,
-      }
+  const handleChangeRow = (
+    type: 'income' | 'expense',
+    id: number,
+    field: 'description' | 'category' | 'amount',
+    value: string,
+  ) => {
+    const setRows = type === 'income' ? setIncomeRows : setExpenseRows;
+    const rows = type === 'income' ? incomeRows : expenseRows;
+    setRows(
+      rows.map((row) =>
+        row.id === id ? { ...row, [field]: field === 'amount' ? Number(value) || 0 : value } : row
+      )
+    );
+  };
 
-      const response = await fetch('http://localhost:5000/api/report', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      })
+  const handleAddRow = (type: 'income' | 'expense') => {
+    const setRows = type === 'income' ? setIncomeRows : setExpenseRows;
+    const rows = type === 'income' ? incomeRows : expenseRows;
+    const nextId = rows.length ? Math.max(...rows.map((r) => r.id)) + 1 : 1;
+    setRows([...rows, { id: nextId, description: '', category: '', amount: 0 }]);
+  };
 
-      if (!response.ok) throw new Error('Failed to save report to backend')
-      console.log('Report saved to backend successfully')
-    } catch (err) {
-      console.error('Backend API error:', err)
-    }
-  }
+  const handleDeleteRow = (type: 'income' | 'expense', id: number) => {
+    if (type === 'income') setIncomeRows((prev) => prev.filter((row) => row.id !== id));
+    else setExpenseRows((prev) => prev.filter((row) => row.id !== id));
+  };
 
   const handleDownloadPDF = async () => {
-    await handleSendToBackend(); // שולח קודם ל-Backend
+    if (!month) return alert('Please select a month first!');
+    if (totalIncome <= 0 && totalExpenses <= 0) return alert('Please enter at least one income or expense.');
 
     try {
-      const safeIncomeRows = incomeRows.map(r => ({
-        id: r.id,
-        description: r.description || '',
-        category: r.category || '',
-        amount: Number.isFinite(r.amount) ? r.amount : 0,
-      }));
-
-      const safeExpenseRows = expenseRows.map(r => ({
-        id: r.id,
-        description: r.description || '',
-        category: r.category || '',
-        amount: Number.isFinite(r.amount) ? r.amount : 0,
-      }));
-
       const blob = await pdf(
         <MonthlyReportPDF
           month={month}
           notes={notes}
           expenseNotes={expenseNotes}
-          incomeRows={safeIncomeRows}
-          expenseRows={safeExpenseRows}
+          incomeRows={incomeRows}
+          expenseRows={expenseRows}
           totalIncome={totalIncome}
           totalExpenses={totalExpenses}
           balance={balance}
@@ -176,50 +164,16 @@ function MonthlyFormPage() {
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `Monthly_Report_${month || 'report'}.pdf`;
+      link.download = `Monthly_Report_${month}.pdf`;
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-
     } catch (err) {
       console.error('PDF generation error:', err);
     }
   };
 
-  const handleChangeRow = (
-    type: 'income' | 'expense',
-    id: number,
-    field: 'description' | 'category' | 'amount',
-    value: string,
-  ) => {
-    const setRows = type === 'income' ? setIncomeRows : setExpenseRows
-    const rows = type === 'income' ? incomeRows : expenseRows
-    setRows(
-      rows.map((row) =>
-        row.id === id
-          ? { ...row, [field]: field === 'amount' ? Number(value) || 0 : value }
-          : row,
-      ),
-    )
-  }
-
-  const handleAddRow = (type: 'income' | 'expense') => {
-    const setRows = type === 'income' ? setIncomeRows : setExpenseRows
-    const rows = type === 'income' ? incomeRows : expenseRows
-    const nextId = rows.length ? Math.max(...rows.map((r) => r.id)) + 1 : 1
-    setRows([...rows, { id: nextId, description: '', category: '', amount: 0 }])
-  }
-
-  const handleDeleteRow = (type: 'income' | 'expense', id: number) => {
-    if (type === 'income') {
-      setIncomeRows((prev) => prev.filter((row) => row.id !== id))
-    } else {
-      setExpenseRows((prev) => prev.filter((row) => row.id !== id))
-    }
-  }
-
   return (
     <div className="page-grid">
-
       <div className="form-exspeolumn">
         <h2 className="section-title">Generate monthly report</h2>
         <p className="muted small">Choose the month and add your income and expenses.</p>
@@ -255,7 +209,7 @@ function MonthlyFormPage() {
               <div key={row.id} className="row">
                 <input
                   className="row-input"
-                  placeholder="Description (salary, side job...)"
+                  placeholder="Description"
                   value={row.description}
                   onChange={(e) => handleChangeRow('income', row.id, 'description', e.target.value)}
                 />
@@ -272,19 +226,11 @@ function MonthlyFormPage() {
                   value={row.amount || ''}
                   onChange={(e) => handleChangeRow('income', row.id, 'amount', e.target.value)}
                 />
-                <button
-                  type="button"
-                  className="row-delete-btn"
-                  onClick={() => handleDeleteRow('income', row.id)}
-                >
-                  ✕
-                </button>
+                <button className="row-delete-btn" onClick={() => handleDeleteRow('income', row.id)}>✕</button>
               </div>
             ))}
           </div>
-          <button type="button" className="add-row-btn" onClick={() => handleAddRow('income')}>
-            + Add income
-          </button>
+          <button className="add-row-btn" onClick={() => handleAddRow('income')}>+ Add income</button>
         </div>
 
         <div className="form-card">
@@ -294,7 +240,7 @@ function MonthlyFormPage() {
               <div key={row.id} className="row">
                 <input
                   className="row-input"
-                  placeholder="Description (rent, groceries...)"
+                  placeholder="Description"
                   value={row.description}
                   onChange={(e) => handleChangeRow('expense', row.id, 'description', e.target.value)}
                 />
@@ -311,13 +257,7 @@ function MonthlyFormPage() {
                   value={row.amount || ''}
                   onChange={(e) => handleChangeRow('expense', row.id, 'amount', e.target.value)}
                 />
-                <button
-                  type="button"
-                  className="row-delete-btn"
-                  onClick={() => handleDeleteRow('expense', row.id)}
-                >
-                  ✕
-                </button>
+                <button className="row-delete-btn" onClick={() => handleDeleteRow('expense', row.id)}>✕</button>
               </div>
             ))}
           </div>
@@ -332,20 +272,13 @@ function MonthlyFormPage() {
               rows={3}
             />
           </div>
+
           <div className="button-row">
-            <button type="button" className="add-row-btn" onClick={() => handleAddRow('expense')}>
-              + Add expense
-            </button>
-            <button type="button" className="add-row-btn" onClick={handleDownloadPDF}>
-              Create PDF report
-            </button>
+            <button className="add-row-btn" onClick={() => handleAddRow('expense')}>+ Add expense</button>
+            <button className="add-row-btn" onClick={handleDownloadPDF}>Create PDF report</button>
           </div>
         </div>
-
       </div>
-
     </div>
-  )
+  );
 }
-
-export default MonthlyFormPage;
