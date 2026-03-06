@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
-import { Sparkline } from '../components/charts/Sparkline'
 import { DonutChart } from '../components/charts/DonutChart'
+import { AssetCard } from '../components/AssetCard'
 import axios from 'axios'
 
 interface Category {
@@ -24,6 +24,12 @@ interface DashboardData {
   incomeTrend: number[]
 }
 
+interface Asset {
+  id: number
+  name: string
+  value: number
+}
+
 // default data למקרה שאין דוחות
 const defaultData: DashboardData = {
   totalBalance: 0,
@@ -43,12 +49,13 @@ const defaultData: DashboardData = {
 function DashboardPage() {
   const [data, setData] = useState<DashboardData>(defaultData)
   const [loading, setLoading] = useState(true)
+  const [totalAssets, setTotalAssets] = useState(0)
 
+  // הבאת דוחות מה-API
   useEffect(() => {
     const fetchDashboard = async () => {
       try {
         const res = await axios.get('/api/reports/monthly')
-        // אם אין נתונים חוזרים מה־backend, נשאיר את defaultData
         if (res.data) setData(res.data)
       } catch (error) {
         console.error('Error fetching dashboard data:', error)
@@ -57,6 +64,15 @@ function DashboardPage() {
       }
     }
     fetchDashboard()
+  }, [])
+
+  useEffect(() => {
+    const saved = localStorage.getItem('myAssets')
+    if (saved) {
+      const assets: Asset[] = JSON.parse(saved)
+      const total = assets.reduce((sum, a) => sum + (a.value || 0), 0)
+      setTotalAssets(total)
+    }
   }, [])
 
   if (loading) return <p>Loading...</p>
@@ -75,11 +91,13 @@ function DashboardPage() {
           <p className="value">₪ {data.totalBalance.toLocaleString('he-IL')}</p>
           <p className="muted small">All accounts together</p>
         </div>
+
         <div className="card">
           <h2>This month income</h2>
           <p className="value positive">₪ {data.monthIncome.toLocaleString('he-IL')}</p>
           <p className="muted small">{data.monthName}</p>
         </div>
+
         <div className="card">
           <h2>This month expenses</h2>
           <p className="value negative">₪ {data.monthExpenses.toLocaleString('he-IL')}</p>
@@ -112,11 +130,9 @@ function DashboardPage() {
             })}
           </div>
         </div>
-
         <div className="card">
-          <h2>Income trend</h2>
-          <p className="muted small">Sparkline preview.</p>
-          <Sparkline values={data.incomeTrend} />
+          <h2>My assets total</h2>
+          <AssetCard total={totalAssets} />
         </div>
       </div>
 
@@ -126,6 +142,7 @@ function DashboardPage() {
           <p className="muted small">Visual chart of spending by category</p>
           <DonutChart segments={donutSegments} />
         </div>
+
         <div className="card">
           <h2>Income by category</h2>
           <p className="muted small">Visual chart of Income by category</p>
