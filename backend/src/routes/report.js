@@ -11,10 +11,8 @@ const router = express.Router();
  */
 router.post("/", requireAuth(), async (req, res) => {
   try {
-    // משתמש מחובר מה-session של Clerk
     const auth = req.auth();
     const userId = auth?.userId;
-
     if (!userId) return res.status(401).json({ message: "User not authenticated" });
 
     const {
@@ -28,11 +26,10 @@ router.post("/", requireAuth(), async (req, res) => {
       balance,
     } = req.body;
 
-    // מחפש דוח קיים לחודש הזה עבור המשתמש
     let report = await Report.findOne({ userId, month });
 
     if (report) {
-      // אם קיים – עדכן את הדוח
+      // עדכון דוח קיים
       report.notes = notes;
       report.expenseNotes = expenseNotes;
       report.incomeRows = incomeRows;
@@ -45,7 +42,7 @@ router.post("/", requireAuth(), async (req, res) => {
       console.log("✅ Report updated:", updatedReport._id, "for user:", userId);
       return res.status(200).json(updatedReport);
     } else {
-      // אם לא קיים – צור חדש
+      // יצירת דוח חדש
       const newReport = new Report({
         userId,
         month,
@@ -78,11 +75,9 @@ router.get("/monthly", requireAuth(), async (req, res) => {
     const userId = auth?.userId;
     if (!userId) return res.status(401).json({ message: "User not authenticated" });
 
-    // מחפש את הדוח האחרון
     const latestReport = await Report.findOne({ userId }).sort({ createdAt: -1 });
 
     if (!latestReport) {
-      // אין דוחות – מחזירים default data
       return res.json({
         totalBalance: 0,
         monthIncome: 0,
@@ -116,6 +111,24 @@ router.get("/monthly", requireAuth(), async (req, res) => {
   } catch (err) {
     console.error("❌ Error fetching dashboard data:", err);
     res.status(500).json({ message: "Error fetching dashboard data" });
+  }
+});
+
+/**
+ * GET /api/reports
+ * החזרת כל הדוחות של המשתמש
+ */
+router.get("/all", requireAuth(), async (req, res) => {
+  try {
+    const auth = req.auth();
+    const userId = auth?.userId;
+    if (!userId) return res.status(401).json({ message: "User not authenticated" });
+
+    const reports = await Report.find({ userId }).sort({ createdAt: -1 });
+    res.json(reports);
+  } catch (err) {
+    console.error("❌ Error fetching all reports:", err);
+    res.status(500).json({ message: "Error fetching all reports" });
   }
 });
 

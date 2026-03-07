@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { Document, Page, Text, View, StyleSheet, pdf } from '@react-pdf/renderer';
 import './CreateMonthlyBudget.css';
+import { useAuth } from "@clerk/clerk-react";
 
 type LineItem = {
   id: number;
@@ -116,6 +117,8 @@ export default function MonthlyFormPage() {
   const totalExpenses = expenseRows.reduce((sum, r) => sum + (Number.isFinite(r.amount) ? r.amount : 0), 0);
   const balance = totalIncome - totalExpenses;
 
+  const { getToken } = useAuth();
+
   const handleChangeRow = (
     type: 'income' | 'expense',
     id: number,
@@ -143,11 +146,50 @@ export default function MonthlyFormPage() {
     else setExpenseRows((prev) => prev.filter((row) => row.id !== id));
   };
 
+  // 🔹 פונקציה ששולחת את הדוח ל-backend
+  const handleSendToBackend = async () => {
+    try {
+      const token = await getToken();
+      const res = await fetch("http://localhost:5000/api/report", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          month,
+          notes,
+          expenseNotes,
+          incomeRows,
+          expenseRows,
+          totalIncome,
+          totalExpenses,
+          balance,
+        }),
+      });
+
+      if (!res.ok) {
+        const text = await res.text();
+        console.error("Backend error:", text);
+        throw new Error("Failed to save report");
+      }
+
+      const saved = await res.json();
+      console.log("✅ Report saved:", saved);
+    } catch (err) {
+      console.error("Backend API error:", err);
+    }
+  };
+
   const handleDownloadPDF = async () => {
     if (!month) return alert('Please select a month first!');
     if (totalIncome <= 0 && totalExpenses <= 0) return alert('Please enter at least one income or expense.');
 
     try {
+      // 🔹 קודם שומרים ב-backend
+      await handleSendToBackend();
+
+      // 🔹 ואז יוצרים PDF
       const blob = await pdf(
         <MonthlyReportPDF
           month={month}

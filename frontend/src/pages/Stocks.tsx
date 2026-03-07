@@ -3,9 +3,11 @@ import { useState, useEffect } from 'react'
 import { DonutChart } from '../components/charts/DonutChart'
 import './Stocks.css'
 import { StockModal } from '../components/charts/StockModal'
+import axios from 'axios'
+import { useAuth } from "@clerk/clerk-react"
 
 type Stock = {
-  id: number
+  _id?: string
   name: string
   valueUSD: number
   valueILS: number
@@ -14,7 +16,6 @@ type Stock = {
 
 const API_KEY = 'd6gqov9r01qg85gvnig0d6gqov9r01qg85gvnigg'
 
-// פונקציה שמושכת מחיר אמיתי מה־Finnhub
 async function fetchStockPrice(symbol: string) {
   try {
     const res = await fetch(
@@ -29,32 +30,52 @@ async function fetchStockPrice(symbol: string) {
   }
 }
 
-// פונקציות עזר ל־localStorage
-function saveStocksToStorage(stocks: Stock[]) {
-  localStorage.setItem('myStocks', JSON.stringify(stocks))
-}
-
-function loadStocksFromStorage(): Stock[] | null {
-  const data = localStorage.getItem('myStocks')
-  if (!data) return null
-  try {
-    return JSON.parse(data)
-  } catch {
-    return null
-  }
-}
-
 function MyStocksPage() {
-  const [stocks, setStocks] = useState<Stock[]>(() => {
-    const stored = loadStocksFromStorage()
-    return stored ?? [
-      { id: 1, name: 'AAPL', valueUSD: 150, valueILS: 555, trend: 'up' },
-      { id: 2, name: 'TSLA', valueUSD: 700, valueILS: 2590, trend: 'down' },
-    ]
-  })
-
+  const [stocks, setStocks] = useState<Stock[]>([])
   const [search, setSearch] = useState('')
+  const [modalStock, setModalStock] = useState<string | null>(null)
+  const { getToken } = useAuth()
 
+  // 🔹 Fetch מניות מה־DB
+  const fetchStocksFromDB = async () => {
+    try {
+      const token = await getToken()
+      const res = await axios.get('http://localhost:5000/api/stocks', {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      setStocks(res.data)
+    } catch (err) {
+      console.error('Error fetching stocks:', err)
+    }
+  }
+
+  // 🔹 Save מניה חדשה ל־DB
+  const saveStockToDB = async (stock: Stock) => {
+    try {
+      const token = await getToken()
+      const res = await axios.post('http://localhost:5000/api/stocks', stock, {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      return res.data
+    } catch (err) {
+      console.error('Error saving stock:', err)
+      return null
+    }
+  }
+
+  // 🔹 Delete מניה מה־DB
+  const deleteStockFromDB = async (id: string) => {
+    try {
+      const token = await getToken()
+      await axios.delete(`http://localhost:5000/api/stocks/${id}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+    } catch (err) {
+      console.error('Error deleting stock:', err)
+    }
+  }
+
+  // 🔹 Update prices
   const updatePrices = async () => {
     const updated = await Promise.all(
       stocks.map(async (s) => {
@@ -75,21 +96,21 @@ function MyStocksPage() {
       })
     )
     setStocks(updated)
-    saveStocksToStorage(updated)
   }
 
   useEffect(() => {
-    updatePrices()
+    fetchStocksFromDB()
     const interval = setInterval(updatePrices, 60 * 1000)
     return () => clearInterval(interval)
   }, [])
 
-  const handleAddStock = () => {
-    const nextId = stocks.length ? Math.max(...stocks.map((s) => s.id)) + 1 : 1
-    const newStock: Stock = { id: nextId, name: '', valueUSD: 0, valueILS: 0, trend: 'neutral' }
-    const updated = [...stocks, newStock]
-    setStocks(updated)
-    saveStocksToStorage(updated)
+  const handleAddStock = async () => {
+    const newStock: Stock = { name: '', valueUSD: 0, valueILS: 0, trend: 'neutral' }
+    setStocks(prev => [...prev, newStock])
+    const saved = await saveStockToDB(newStock)
+    if (saved) {
+      setStocks(prev => prev.map(s => (s === newStock ? saved : s)))
+    }
   }
 
   const handleSearch = async () => {
@@ -102,40 +123,34 @@ function MyStocksPage() {
       return
     }
 
-    const nextId = stocks.length ? Math.max(...stocks.map((s) => s.id)) + 1 : 1
-    const updated = [
-      ...stocks,
-      {
-        id: nextId,
-        name: symbol,
-        valueUSD: priceUSD,
-        valueILS: +(priceUSD * 3.7).toFixed(2),
-        trend: 'neutral',
-      },
-    ]
-    setStocks(updated)
-    saveStocksToStorage(updated)
-    setSearch('')
+    const newStock: Stock = {
+      name: symbol,
+      valueUSD: priceUSD,
+      valueILS: +(priceUSD * 3.7).toFixed(2),
+      trend: 'neutral',
+    }
+
+    const saved = await saveStockToDB(newStock)
+    if (saved) {
+      setStocks(prev => [...prev, saved])
+      setSearch('')
+    }
   }
 
-  const handleDeleteStock = (id: number) => {
-    const updated = stocks.filter((s) => s.id !== id)
-    setStocks(updated)
-    saveStocksToStorage(updated)
+  const handleDeleteStock = async (_id?: string) => {
+    if (!_id) return
+    await deleteStockFromDB(_id)
+    setStocks(prev => prev.filter(s => s._id !== _id))
   }
 
-  const handleChangeStockName = (id: number, name: string) => {
-    const updated = stocks.map((s) => (s.id === id ? { ...s, name } : s))
-    setStocks(updated)
-    saveStocksToStorage(updated)
+  const handleChangeStockName = (id: string | undefined, name: string) => {
+    if (!id) return
+    setStocks(prev => prev.map(s => (s._id === id ? { ...s, name } : s)))
   }
 
-  const handleChangeStockValue = (id: number, valueUSD: number, valueILS: number) => {
-    const updated = stocks.map((s) =>
-      s.id === id ? { ...s, valueUSD, valueILS } : s
-    )
-    setStocks(updated)
-    saveStocksToStorage(updated)
+  const handleChangeStockValue = (id: string | undefined, valueUSD: number, valueILS: number) => {
+    if (!id) return
+    setStocks(prev => prev.map(s => (s._id === id ? { ...s, valueUSD, valueILS } : s)))
   }
 
   const stockSegments = stocks.map((s, i) => ({
@@ -144,11 +159,7 @@ function MyStocksPage() {
     color: `hsl(${(i * 60) % 360}, 70%, 50%)`,
   }))
 
-  const [modalStock, setModalStock] = useState<string | null>(null)
-
-  const handleOpenModal = (symbol: string) => {
-    setModalStock(symbol)
-  }
+  const handleOpenModal = (symbol: string) => setModalStock(symbol)
 
   return (
     <div className="stocks-layout">
@@ -171,19 +182,19 @@ function MyStocksPage() {
           </div>
 
           {stocks.map((s) => (
-            <div key={s.id} className="stocks-row">
+            <div key={s._id || s.name} className="stocks-row">
               <input
                 className="stocks-input"
                 placeholder="Stock name"
                 value={s.name}
-                onChange={(e) => handleChangeStockName(s.id, e.target.value)}
+                onChange={(e) => handleChangeStockName(s._id, e.target.value)}
               />
               <input
                 className="stocks-input stocks-input-value"
                 placeholder="0"
                 value={s.valueUSD}
                 onChange={(e) =>
-                  handleChangeStockValue(s.id, Number(e.target.value) || 0, s.valueILS)
+                  handleChangeStockValue(s._id, Number(e.target.value) || 0, s.valueILS)
                 }
               />
               <input
@@ -191,7 +202,7 @@ function MyStocksPage() {
                 placeholder="0"
                 value={s.valueILS}
                 onChange={(e) =>
-                  handleChangeStockValue(s.id, s.valueUSD, Number(e.target.value) || 0)
+                  handleChangeStockValue(s._id, s.valueUSD, Number(e.target.value) || 0)
                 }
               />
               <div
@@ -214,7 +225,7 @@ function MyStocksPage() {
               <button
                 type="button"
                 className="stocks-delete-btn"
-                onClick={() => handleDeleteStock(s.id)}
+                onClick={() => handleDeleteStock(s._id)}
               >
                 ✕
               </button>
@@ -241,12 +252,11 @@ function MyStocksPage() {
         </div>
       </div>
 
-      {/* ----- Stock Modal ----- */}
       {modalStock && (
         <StockModal
           symbol={modalStock}
           onClose={() => setModalStock(null)}
-          data={[]} // כרגע ריק, רק לראות את החלון
+          data={[]} // כרגע ריק
         />
       )}
     </div>

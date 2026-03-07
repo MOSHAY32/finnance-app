@@ -259,4 +259,9 @@
     font-size: 1rem;             /* קצת יותר גדול ונוח */
     padding: 0.6rem 1.2rem;      /* שטח לחיצה נוח יותר */
   }
+
+  .row-delete-btn{
+   margin-left: 8%;
+   margin-top: 2%;
+  }
 }

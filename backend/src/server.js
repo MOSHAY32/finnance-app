@@ -14,16 +14,18 @@ dotenv.config();
 
 const app = express();
 
-// 👇 הגדרת CORS עם cookies
-app.use(cors({
-  origin: "http://localhost:3000", // הפורט של React
-  credentials: true,
-}));
+// ✅ CORS חכם – מאפשר כל localhost עם כל פורט
+app.use(
+  cors({
+    origin: [/^http:\/\/localhost:\d+$/],
+    credentials: true,
+  })
+);
 
 app.use(express.json());
 app.use(clerkMiddleware());
 
-// Route registration
+// Routes
 app.use("/api/report", reportsRoutes);
 app.use("/api/properties", propertiesRoutes);
 app.use("/api/stocks", stocksRoutes);
@@ -32,7 +34,6 @@ app.use("/api/dashboard", dashboardRoutes);
 // Test endpoint
 app.get("/", (req, res) => res.send("Backend is running 🚀"));
 
-// מחכה לחיבור MongoDB לפני שמרימים את השרת
 const PORT = process.env.PORT || 5000;
 
 async function startServer() {

@@ -31,7 +31,6 @@ interface Asset {
   value: number
 }
 
-// default data למקרה שאין דוחות
 const defaultData: DashboardData = {
   totalBalance: 0,
   monthIncome: 0,
@@ -51,45 +50,59 @@ function DashboardPage() {
   const [data, setData] = useState<DashboardData>(defaultData)
   const [loading, setLoading] = useState(true)
   const [totalAssets, setTotalAssets] = useState(0)
-  const { getToken } = useAuth() // 👈 לקבל token של Clerk
+  const { getToken } = useAuth()
 
-  // הבאת דוחות מה-API
+  // הבאת דוחות ונכסים מה-API
   useEffect(() => {
-    const fetchDashboard = async () => {
+    const fetchDashboardAndAssets = async () => {
       try {
-        const token = await getToken({ template: "default" })
-        const res = await axios.get('http://localhost:5000/api/report/monthly', {
+        const token = await getToken()
+
+        // 🔹 Fetch דוחות Dashboard
+        const dashboardRes = await axios.get('http://localhost:5000/api/report/monthly', {
           headers: { Authorization: `Bearer ${token}` },
         })
-        if (res.data) setData(res.data)
-        console.log("✅ Dashboard data:", res.data)
+        if (dashboardRes.data) setData(dashboardRes.data)
+
+        // 🔹 Fetch נכסים
+        const assetsRes = await axios.get('http://localhost:5000/api/properties', {
+          headers: { Authorization: `Bearer ${token}` },
+        })
+        if (assetsRes.data && Array.isArray(assetsRes.data)) {
+          const total = assetsRes.data.reduce((sum: number, a: Asset) => sum + (a.value || 0), 0)
+          setTotalAssets(total)
+        } else {
+          setTotalAssets(0)
+        }
+
       } catch (error) {
-        console.error('Error fetching dashboard data:', error)
+        console.error('Error fetching dashboard or assets:', error)
+        setTotalAssets(0)
       } finally {
         setLoading(false)
       }
     }
-    fetchDashboard()
-  }, [getToken])
 
-  // חישוב נכסים
-  useEffect(() => {
-    const saved = localStorage.getItem('myAssets')
-    if (saved) {
-      const assets: Asset[] = JSON.parse(saved)
-      const total = assets.reduce((sum, a) => sum + (a.value || 0), 0)
-      setTotalAssets(total)
-    }
-  }, [])
+    fetchDashboardAndAssets()
+  }, [getToken])
 
   if (loading) return <p>Loading...</p>
 
-  // הגדרת סגמנטים לגרף donut
+  // סגמנטים להוצאות לפי קטגוריה
   const donutSegments: DonutSegment[] = data.categories.map((c, i) => ({
     label: c.name,
     value: c.spent,
     color: ['#60a5fa', '#34d399', '#fbbf24', '#f472b6', '#a855f7'][i % 5],
   }))
+
+  // סגמנט הכנסה כולל (ללא קטגוריות)
+  const incomeSegments: DonutSegment[] = [
+    {
+      label: 'This month income',
+      value: data.monthIncome,
+      color: '#34d399'
+    }
+  ]
 
   return (
     <>
@@ -152,9 +165,9 @@ function DashboardPage() {
         </div>
 
         <div className="card">
-          <h2>Income by category</h2>
-          <p className="muted small">Visual chart of Income by category</p>
-          <DonutChart segments={donutSegments} />
+          <h2>Income</h2>
+          <p className="muted small">Visual chart of total income</p>
+          <DonutChart segments={incomeSegments} />
         </div>
       </div>
     </>

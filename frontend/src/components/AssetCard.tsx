@@ -10,7 +10,7 @@ export const AssetCard: React.FC<AssetCardProps> = ({ total }) => {
         <div className="asset-card-header">
           <span className="asset-card-label">Your total assets are</span>
           <span className="asset-card-value">
-            ₪ {total.toLocaleString('he-IL')}
+            ₪ {(total ?? 0).toLocaleString('he-IL')}
           </span>
         </div>
       </div>
