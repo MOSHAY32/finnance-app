@@ -5,7 +5,6 @@ import './index.css'
 import App from './App'
 
 const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY
-console.log("CLERK KEY:", PUBLISHABLE_KEY) // 👈 תוסיף פה
 
 if (!PUBLISHABLE_KEY) {
   console.error('Missing VITE_CLERK_PUBLISHABLE_KEY')

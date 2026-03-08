@@ -27,32 +27,42 @@ export default function LandingPage() {
 
   const featureImages = [feature1, feature2, feature3, feature4];
 
+  const toggleMenu = () => setMenuOpen(!menuOpen);
+
   return (
     <div className="landing-wrapper">
 
       {/* ================= NAVBAR ================= */}
       <nav className={`navbar ${scrolled ? "scrolled" : ""}`}>
         <div className="logo-box">
-          <div className="logo-icon">💰</div>
+          <div className="logo-icon">mm</div>
           <div className="logo-text">
             <span className="logo-my">My</span>
             <span className="logo-money">Money</span>
           </div>
         </div>
 
-        {/* Hamburger button */}
-        <div className="hamburger" onClick={() => setMenuOpen(!menuOpen)}>
-          <div className={`bar ${menuOpen ? "open" : ""}`}></div>
-          <div className={`bar ${menuOpen ? "open" : ""}`}></div>
-          <div className={`bar ${menuOpen ? "open" : ""}`}></div>
-        </div>
-  
-
-        <div className={`nav-links ${menuOpen ? "active" : ""}`}>
-          <a href="#features">Features</a>
-          <a href="#pricing">Pricing</a>
+        {/* Nav links דסקטופ */}
+        <div className="nav-links">
+          <a href="#features" className="btn-login">Features</a>
+          <a href="#pricing" className="btn-login">Pricing</a>
           <Link to="/sign-in" className="btn-login">Login</Link>
           <Link to="/sign-up" className="nav-btn">Start Free</Link>
+        </div>
+
+        {/* Hamburger for mobile */}
+        <div className={`hamburger ${menuOpen ? "active" : ""}`} onClick={toggleMenu}>
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+
+        {/* Nav links mobile */}
+        <div className={`nav-links-mobile ${menuOpen ? "active" : ""}`}>
+          <a href="#features" onClick={toggleMenu}  className="btn-login">Features</a>
+          <a href="#pricing" onClick={toggleMenu} className="btn-login">Pricing</a>
+          <Link to="/sign-in" className="btn-login" onClick={toggleMenu}>Login</Link>
+          <Link to="/sign-up" className="nav-btn" onClick={toggleMenu}>Start Free</Link>
         </div>
       </nav>
 
@@ -104,16 +114,10 @@ export default function LandingPage() {
             >
               <div className="feature-text">
                 <h3>{title}</h3>
-                <p>
-                  Clean, intuitive dashboards designed for serious investors.
-                </p>
+                <p>Clean, intuitive dashboards designed for serious investors.</p>
               </div>
               <div className="feature-image">
-                <img
-                  src={featureImages[index]}
-                  alt={title}
-                  className="feature-img"
-                />
+                <img src={featureImages[index]} alt={title} className="feature-img" />
               </div>
             </motion.div>
           ))}
@@ -165,6 +169,7 @@ export default function LandingPage() {
           <a href="#">Support</a>
         </div>
       </footer>
+
     </div>
   );
 }

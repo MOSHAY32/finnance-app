@@ -37,7 +37,7 @@
 }
 
 .stocks-header-row span:nth-child(2),
-.stocks-header-row span:nth-child(3)
+.stocks-header-row span:nth-child(3),
 .stocks-header-row span:nth-child(4),
 .stocks-header-row span:nth-child(5),
 .stocks-header-row span:nth-child(6) {
@@ -52,6 +52,7 @@
   color: #fff;
   font-weight: bold;
   outline: none;
+  text-align: right;
 }
 
 .stocks-input-value {
@@ -158,9 +159,27 @@
 .stocks-donut {
   width: 300px;
   height: 300px;
+  margin-bottom: 2rem; /* רווח מהטבלה */
 }
 
-/* ====== Responsive ====== */
+/* ===== Buttons ===== */
+.stocks-details-btn {
+  background-color: #4ade80;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0;
+  width: 28px;
+  height: 28px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+/* ================== RESPONSIVE ================== */
 
 /* טאבלט */
 @media (max-width: 1024px) {
@@ -192,7 +211,7 @@
   .stocks-donut {
     width: 250px;
     height: 250px;
-    margin: 1rem auto;
+    margin: 1rem auto 2rem auto;
   }
 
   .stocks-controls {
@@ -210,41 +229,23 @@
     gap: 0.25rem;
   }
 
-  .stocks-input {
-    font-size: 0.85rem;
-    padding: 0.4rem 0.6rem;
+  .stocks-input,
+  .stocks-input-value {
     width: 100%;
+    text-align: center; /* מרכז טקסט */
   }
 
-  .stocks-delete-btn {
-    width: 36px;
+  .stocks-delete-btn,
+  .stocks-details-btn {
+    width: 100%;
+    max-width: 80px;
     height: 36px;
-    font-size: 0.85rem;
-    align-self: center; /* מרכז X */
-  }
-
-  .search-bar {
-    width: 100%;
-    max-width: 100%;
-    height: 40px;
-  }
-
-  .search-input-modern {
-    width: 100%;
-    padding: 0 3.5rem 0 1rem;
-    font-size: 0.9rem;
-  }
-
-  .search-button {
-    width: 36px;
-    height: 36px;
-    top: 50%;
-    right: 5px;
   }
 
   .stocks-donut {
     width: 220px;
     height: 220px;
+    margin: 1rem auto 2rem auto;
   }
 
   .stocks-controls {
@@ -255,52 +256,37 @@
   }
 }
 
-/* מובייל קטן */
+/* מובייל קטן (אייפון וכו') */
 @media (max-width: 480px) {
   .stocks-header-row,
   .stocks-row {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 0.5rem;
-    align-items: stretch;
   }
 
-  .stocks-input {
+  .stocks-input,
+  .stocks-input-value {
     width: 100%;
-    font-size: 0.8rem;
-    padding: 0.35rem 0.5rem;
-  }
-
-  .stocks-delete-btn {
-    width: 100%;           /* תופס כל רוחב השורה */
-    max-width: 60px;       /* אבל לא יותר מדי רחב */
-    height: 36px;
-    font-size: 0.95rem;
-    align-self: center;    /* מרכז X */
-    border-radius: 8px;
-  }
-
-  .search-bar {
-    width: 100%;
-  }
-
-  .search-input-modern {
-    width: 100%;
-    padding: 0 3.5rem 0 1rem;
     font-size: 0.85rem;
+    padding: 0.4rem 0.6rem;
+    text-align: center; /* מרכז את הטקסט של כל ערך */
   }
 
-  .search-button {
-    width: 36px;
+  .stocks-delete-btn,
+  .stocks-details-btn {
+    width: 100%;
+    max-width: 100%;
     height: 36px;
-    top: 50%;
-    right: 5px;
+    font-size: 0.85rem;
+    border-radius: 8px;
   }
 
   .stocks-donut {
     width: 180px;
     height: 180px;
-    margin: 1rem auto;
+    margin: 1rem auto 2rem auto; /* רווח מהטבלה */
   }
 
   .stocks-controls {
@@ -309,28 +295,10 @@
     gap: 0.5rem;
     align-items: center;
   }
+
+  /* מרכז את כל שורה עם הכותרות */
+  .stocks-header-row span {
+    text-align: center;
+    width: 100%;
+  }
 }
-
-.stocks-chart{
-  width:160px;
-  height:60px;
-  }
-
-  .stocks-details-btn {
-    background-color: #4ade80;
-    color: #fff;
-    border: none;
-    border-radius: 6px;
-    padding: 0; /* נשאיר padding אפס כי נשתמש בגובה/רוחב */
-    width: 28px;
-    height: 28px;
-    font-size: 0.75rem;
-    cursor: pointer;
-    border-radius: 30px;
-  
-    display: flex;            /* חשוב! */
-    align-items: center;      /* מרכז אנכי */
-    justify-content: center;  /* מרכז אופקי */
-    transition: background 0.2s ease;
-  }
-  

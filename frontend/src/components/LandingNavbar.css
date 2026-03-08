@@ -1,0 +1,40 @@
+.landing-navbar {
+    display: none; /* hidden on desktop */
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: #1a1a2e;
+    color: white;
+    position: relative;
+  }
+  
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+    background-color: #fff;
+  }
+  .bar { width: 25px; height: 3px; background-color: white; }
+  
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background-color: #1a1a2e;
+    width: 100%;
+    text-align: center;
+    gap: 1rem;
+    padding: 1rem 0;
+  }
+  .nav-links.open { display: flex; }
+  
+  .nav-links a, .auth-btn { color: white; text-decoration: none; }
+  .auth-btn { background: #4f46e5; border: none; border-radius: 6px; padding: 0.4rem 0.8rem; cursor: pointer; }
+  
+  /* Show only on small screens */
+  @media screen and (max-width: 768px) {
+    .landing-navbar { display: flex; }
+  }

@@ -152,9 +152,11 @@ function DashboardPage() {
           </div>
         </div>
         <div className="card">
-          <h2>My assets total</h2>
+        <h2>My assets total</h2>
+        <div className="card-content-bottom">
           <AssetCard total={totalAssets} />
         </div>
+    </div>
       </div>
 
       <div className="grid grid-2">

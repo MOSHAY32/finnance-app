@@ -11,34 +11,34 @@
   color: #fff;
 }
 
-/* ====== כרטיסים (Total Assets וכו') ====== */
-.assets-card-wrapper {
+.assets-card-wrapper,
+.assets-table-wrapper {
   width: 100%;
-  max-width: 1000px;
-  margin: 0 auto 2rem auto;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-top: 10%;
-  
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 0.5rem;
 }
 
 .asset-card {
   background: #1a1a2e;
   border-radius: 12px;
-  padding: 2rem 3rem;
+  padding: 2rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
-  margin-top: 2rem;
   width: 100%;
+  max-width: 100%;
+  margin-bottom: 5%;
 }
 
 .asset-card-header {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+}
+.card-content-bottom {
+  margin-top: 10%; /* דוחף את ה־AssetCard למטה */
 }
 
 .asset-card-label {
@@ -53,12 +53,6 @@
 }
 
 /* ====== טבלה ====== */
-.assets-table-wrapper {
-  width: 100%;
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
 .assets-table {
   display: flex;
   flex-direction: column;
@@ -67,15 +61,7 @@
   max-width: 100%;
 }
 
-.assets-header-row {
-  display: grid;
-  grid-template-columns: 3fr 1fr 0.5fr;
-  font-weight: bold;
-  font-size: 1rem;
-  border-bottom: 1px solid #555;
-  padding-bottom: 0.75rem;
-}
-
+.assets-header-row,
 .assets-row {
   display: grid;
   grid-template-columns: 3fr 1fr 0.5fr;
@@ -108,7 +94,7 @@
   font-size: 1.3rem;
 }
 
-.add-asset-row{
+.add-asset-row {
   display: flex;
   gap: 1rem;
 }
@@ -128,16 +114,16 @@
 /* ====== PieChart ====== */
 .assets-donut {
   width: 100%;
-  max-width: 600px;
+  max-width: 90%;
   margin: 2rem auto;
 }
 
-/* ================== RESPONSIVE ================== */
+/* ====== RESPONSIVE ====== */
 
 /* טאבלט */
 @media (max-width: 1024px) {
   .asset-card {
-    padding: 1.5rem 2rem;
+    padding: 1.5rem;
   }
 
   .asset-card-value {
@@ -160,12 +146,9 @@
 
 /* מובייל גדול */
 @media (max-width: 768px) {
-  .assets-card-wrapper,
-  .assets-table-wrapper {
-    padding: 0 1rem;
+  .asset-card {
+    padding: 1rem;
   }
-
-
 
   .asset-card-value {
     font-size: 2rem;
@@ -208,12 +191,92 @@
     font-size: 0.85rem;
   }
 
+  .add-asset-row {
+    flex-direction: column; /* כפתורים אחד מעל השני */
+    gap: 0.5rem;
+  }
+
   .add-row-btn {
     font-size: 0.9rem;
-    padding: 0.5rem 1rem;
+    padding: 0.5rem 0;
+    width: 100%;
+    text-align: center;
   }
 
   .assets-donut {
     max-width: 300px;
+  }
+}
+
+/* מובייל קטן מאוד (iPhone SE, 360px) */
+@media (max-width: 360px) {
+  .assets-layout {
+    padding: 1rem 0.5rem;
+  }
+
+  .asset-card-value {
+    font-size: 1.3rem;
+  }
+
+  .assets-header-row,
+  .assets-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .assets-input {
+    padding: 0.35rem 0.5rem;
+    font-size: 0.8rem;
+    width: 100%;
+  }
+
+  .add-asset-row {
+    gap: 0.4rem;
+  }
+
+  .add-row-btn {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+    width: 100%;
+    text-align: center;
+  }
+
+  .assets-donut {
+    max-width: 250px;
+  }
+}
+
+.assets-table-wrapper {
+  overflow-x: auto;
+}
+
+
+/* הסתרת הטבלה והאפשרויות בעריכת נכסים במובייל */
+@media (max-width: 768px) {
+  .assets-table-wrapper .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+  }
+
+  /* מסתירים את כל הטבלה והוספת נכסים */
+  .assets-table,
+  .add-asset-row,
+  .assets-header-row {
+    display: none !important;
+  }
+
+  /* הגרף וה־AssetCard נשארים */
+  .assets-donut {
+    margin-top: 1rem;
+    width: 90%;
+    max-width: 300px;
+  }
+
+  .asset-card {
+    margin-bottom: 2rem;
   }
 }
