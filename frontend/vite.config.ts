@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      '/api': 'http://localhost:5000', // הכתובת של ה-backend שלך
+      '/api': 'http://${import.meta.env.VITE_API_URL}:5000', 
     },
   },
 });

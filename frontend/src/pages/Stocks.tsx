@@ -40,7 +40,7 @@ function MyStocksPage() {
   const fetchStocksFromDB = async () => {
     try {
       const token = await getToken()
-      const res = await axios.get('http://localhost:5000/api/stocks', {
+      const res = await axios.get(`http://${import.meta.env.VITE_API_URL}/api/stocks`, {
         headers: { Authorization: `Bearer ${token}` },
       })
       setStocks(res.data)
@@ -53,7 +53,7 @@ function MyStocksPage() {
   const saveStockToDB = async (stock: Stock) => {
     try {
       const token = await getToken()
-      const res = await axios.post('http://localhost:5000/api/stocks', stock, {
+      const res = await axios.post(`http://${import.meta.env.VITE_API_URL}/api/stocks`, stock, {
         headers: { Authorization: `Bearer ${token}` },
       })
       return res.data
@@ -67,7 +67,7 @@ function MyStocksPage() {
   const deleteStockFromDB = async (id: string) => {
     try {
       const token = await getToken()
-      await axios.delete(`http://localhost:5000/api/stocks/${id}`, {
+      await axios.delete(`http://${import.meta.env.VITE_API_URL}/api/stocks/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       })
     } catch (err) {

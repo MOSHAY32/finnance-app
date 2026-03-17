@@ -146,11 +146,10 @@ export default function MonthlyFormPage() {
     else setExpenseRows((prev) => prev.filter((row) => row.id !== id));
   };
 
-  // 🔹 פונקציה ששולחת את הדוח ל-backend
   const handleSendToBackend = async () => {
     try {
       const token = await getToken();
-      const res = await fetch("http://localhost:5000/api/report", {
+      const res = await fetch(`http://${import.meta.env.VITE_API_URL}/api/report`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

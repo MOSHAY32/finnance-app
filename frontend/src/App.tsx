@@ -76,6 +76,7 @@ function App() {
             </ProtectedLayout>
           }
         />
+      
 
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>

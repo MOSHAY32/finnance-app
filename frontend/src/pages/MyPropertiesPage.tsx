@@ -29,7 +29,7 @@ function MyPropertiesPage() {
   const fetchAssets = async () => {
     try {
       const token = await getToken();
-      const res = await fetch("http://localhost:5000/api/properties", {
+      const res = await fetch(`http://${import.meta.env.VITE_API_URL}/api/properties`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -53,7 +53,7 @@ function MyPropertiesPage() {
 
   try {
     const token = await getToken()
-    const res = await fetch("http://localhost:5000/api/properties", {
+    const res = await fetch(`http://${import.meta.env.VITE_API_URL}/api/properties`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -101,7 +101,7 @@ function MyPropertiesPage() {
 
     try {
       const token = await getToken();
-      await fetch(`http://localhost:5000/api/properties/${_id}`, {
+      await fetch(`http://${import.meta.env.VITE_API_URL}/api/properties/${_id}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -120,7 +120,7 @@ function MyPropertiesPage() {
   const handleDeleteAsset = async (_id: string) => {
     try {
       const token = await getToken();
-      const res = await fetch(`http://localhost:5000/api/properties/${_id}`, {
+      const res = await fetch(`http://${import.meta.env.VITE_API_URL}/api/properties/${_id}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });

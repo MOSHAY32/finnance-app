@@ -54,18 +54,21 @@ function DashboardPage() {
 
   // הבאת דוחות ונכסים מה-API
   useEffect(() => {
+    
     const fetchDashboardAndAssets = async () => {
       try {
         const token = await getToken()
 
         // 🔹 Fetch דוחות Dashboard
-        const dashboardRes = await axios.get('http://localhost:5000/api/report/monthly', {
+        const dashboardRes = await axios.get(`http://${import.meta.env.VITE_API_URL}/api/report/monthly`, {
           headers: { Authorization: `Bearer ${token}` },
+          
         })
         if (dashboardRes.data) setData(dashboardRes.data)
 
+
         // 🔹 Fetch נכסים
-        const assetsRes = await axios.get('http://localhost:5000/api/properties', {
+        const assetsRes = await axios.get(`http://${import.meta.env.VITE_API_URL}/api/properties`, {
           headers: { Authorization: `Bearer ${token}` },
         })
         if (assetsRes.data && Array.isArray(assetsRes.data)) {

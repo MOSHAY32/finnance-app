@@ -22,6 +22,8 @@ export const Sidebar = () => {
         <Link to="/monthly-form" className="nav-link">Monthly Report</Link>
         <Link to="/my-properties" className="nav-link">My Properties</Link>
         <Link to="/stocks-page" className="nav-link">My Stocks</Link>
+        <Link to="/history-page" className="nav-link">History</Link>
+
 
         <SignedOut>
           <SignInButton mode="modal">
